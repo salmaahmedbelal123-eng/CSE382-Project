@@ -351,7 +351,7 @@ IsCanceled,LeadTime,ArrivalDateYear,ArrivalDateMonth,ArrivalDateWeekNumber,Arriv
 0,7,2016,January,2,8,2,3,2,0.0,0,BB,MAR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,0,Transient,71.6,0,0,Check-Out,2016-01-13,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 0,0,2017,March,9,1,0,1,1,0.0,0,SC,PRT,Online TA,TA/TO,1,0,0,A,A,0,No Deposit,0,Transient,62.4,0,0,Check-Out,2017-03-02,0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
 0,75,2016,October,40,1,0,1,2,0.0,0,BB,DEU,Offline TA/TO,TA/TO,0,0,0,A,D,0,No Deposit,0,Transient,89.75,1,0,Check-Out,2016-10-02,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
-1,1,2015,August,32,5,0,2,3,0.1330136838702726,0,BB,PRT,Undefined,Undefined,0,0,0,B,B,0,No Deposit,0,Transient-Party,18.0,0,2,Canceled,2015-08-04,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+1,1,2015,August,32,5,0,2,3,0.0,0,BB,PRT,Undefined,Undefined,0,0,0,B,B,0,No Deposit,0,Transient-Party,18.0,0,2,Canceled,2015-08-04,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
 1,26,2017,May,21,22,1,0,2,0.0,0,SC,IRL,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,0,Transient,160.0,0,1,Canceled,2017-04-26,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 0,22,2015,December,49,2,0,2,1,0.0,0,BB,PRT,Corporate,Corporate,0,0,0,A,A,0,No Deposit,0,Transient-Party,95.0,0,0,Check-Out,2015-12-04,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
 1,19,2016,December,53,26,1,1,2,2.0,0,BB,GBR,Online TA,TA/TO,0,0,0,F,F,0,No Deposit,0,Transient,174.0,0,1,No-Show,2016-12-26,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -22010,7 +22010,7 @@ IsCanceled,LeadTime,ArrivalDateYear,ArrivalDateMonth,ArrivalDateWeekNumber,Arriv
 1,167,2017,July,27,7,0,2,2,0.0,0,SC,DNK,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,0,Transient,89.1,0,0,Canceled,2017-01-21,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 0,17,2017,January,4,22,2,0,2,0.0,0,BB,PRT,Direct,Direct,0,0,0,A,A,0,No Deposit,0,Transient,79.0,1,0,Check-Out,2017-01-24,0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 0,30,2016,August,32,6,1,1,2,0.0,0,BB,GBR,Direct,Direct,0,0,0,A,A,1,No Deposit,0,Transient,101.15,0,0,Check-Out,2016-08-08,0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-1,8,2015,August,33,13,2,5,2,0.1330136838702726,0,BB,PRT,Online TA,Undefined,0,0,0,B,B,0,No Deposit,0,Transient-Party,76.5,0,1,Canceled,2015-08-09,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+1,8,2015,August,33,13,2,5,2,0.0,0,BB,PRT,Online TA,Undefined,0,0,0,B,B,0,No Deposit,0,Transient-Party,76.5,0,1,Canceled,2015-08-09,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 0,150,2016,October,44,28,1,2,2,0.0,0,BB,GBR,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,0,Transient,76.36,0,1,Check-Out,2016-10-31,0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
 1,139,2016,August,36,29,1,2,2,0.0,0,BB,IRL,Direct,Direct,0,0,0,A,A,0,No Deposit,0,Transient,85.5,0,0,Canceled,2016-04-13,0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 0,17,2017,April,15,14,2,3,2,0.0,0,SC,NLD,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,0,Transient,129.0,0,1,Check-Out,2017-04-19,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
@@ -26773,7 +26773,7 @@ IsCanceled,LeadTime,ArrivalDateYear,ArrivalDateMonth,ArrivalDateWeekNumber,Arriv
 1,42,2016,October,42,10,1,0,2,0.0,0,BB,DEU,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,0,Transient,126.0,0,1,Canceled,2016-10-09,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 0,0,2016,September,39,24,0,1,2,0.0,0,BB,PRT,Direct,Direct,0,0,0,A,A,0,No Deposit,0,Transient,234.0,0,3,Check-Out,2016-09-25,0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 1,0,2017,May,20,18,0,1,2,0.0,0,SC,PRT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,0,Transient,144.0,0,1,No-Show,2017-05-18,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
-1,2,2015,August,32,3,1,0,2,0.1330136838702726,0,BB,PRT,Undefined,Undefined,0,0,0,B,B,0,No Deposit,0,Transient-Party,12.0,0,1,Canceled,2015-08-01,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+1,2,2015,August,32,3,1,0,2,0.0,0,BB,PRT,Undefined,Undefined,0,0,0,B,B,0,No Deposit,0,Transient-Party,12.0,0,1,Canceled,2015-08-01,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
 0,2,2016,October,44,25,0,4,2,0.0,0,BB,FRA,Direct,Direct,0,0,0,A,A,0,No Deposit,0,Transient,109.38,0,1,Check-Out,2016-10-29,0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 0,74,2016,March,11,11,1,2,2,0.0,0,BB,NLD,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,0,Transient,78.3,0,1,Check-Out,2016-03-14,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
 0,8,2016,September,37,9,0,1,2,0.0,0,SC,DEU,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,0,Transient,158.0,1,2,Check-Out,2016-09-10,0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0

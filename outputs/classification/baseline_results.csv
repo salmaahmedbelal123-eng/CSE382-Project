@@ -1,3 +1,4 @@
-model,version,accuracy,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp,train_seconds
-logistic_regression,baseline,0.7207,0.5647,0.3288,0.4156,0.7764,0.5618,4945,609,1613,790,0.2
-random_forest,baseline,0.7744,0.6562,0.5314,0.5873,0.8417,0.6963,4885,669,1126,1277,0.6
+model,version,accuracy,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp,train_accuracy,train_f1,train_seconds,tree_depth,tree_leaves
+logistic_regression,baseline,0.7206,0.5644,0.3283,0.4152,0.7764,0.5618,4945,609,1614,789,0.7321,0.4378,0.5,,
+decision_tree,baseline,0.7366,0.5624,0.5755,0.5689,0.6943,0.455,4478,1076,1020,1383,0.9953,0.9922,0.7,53.0,6982.0
+random_forest,baseline,0.7763,0.6585,0.5385,0.5925,0.8426,0.6977,4883,671,1109,1294,0.9953,0.9922,1.0,,
