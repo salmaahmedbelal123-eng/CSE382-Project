@@ -1,0 +1,9 @@
+,rows
+Exact duplicate rows,25902
+"No guests (0 adults, children, babies)",154
+Zero nights (all ADR = 0),231
+ADR = 0 (kept: complementary/groups),722
+"ADR > 1,000 (entry error 5,400)",1
+Babies > 2 (values 9 and 10),2
+"0 adults, children only (kept)",219
+Negative ADR,0

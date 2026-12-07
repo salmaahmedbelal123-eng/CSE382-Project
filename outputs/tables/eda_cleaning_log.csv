@@ -1,0 +1,7 @@
+step,rows_left
+Original H2.csv,79330
+Remove duplicates,53428
+Remove 0-guest bookings,53274
+Remove 0-night bookings,53043
+"Remove ADR > 1,000",53042
+Remove Babies > 2,53040
