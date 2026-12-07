@@ -1,10 +1,37 @@
 # Leakage Audit
+
 ## Prediction points
-- Regression (ADR): 
-- Classification (IsCanceled): at the moment the booking is created (before check-in, cancellation or any later change). Details and the removed columns: docs/classification_milestone1.md
-- Clustering: 
-## Features kept / dropped and why
+- **Classification (IsCanceled):** at the moment the booking is created (before check-in, cancellation or any
+  later change). Details: `docs/classification_milestone1.md`.
+- **Regression (ADR):** _to be decided by the regression owner._
+- **Clustering:** _to be decided by the clustering owner._ Rule from the specification: clusters must be found
+  from booking attributes only, without an outcome, and their parameters must not be chosen with the target labels.
+
+## Features dropped and why
+
+Evidence: `notebooks/01_eda_and_cleaning.ipynb`, sections 6, 9 and 10, and `outputs/figures/cancel_leakage_check.png`.
+
 | Feature | Regression | Classification | Clustering | Reason |
 |---------|-----------|----------------|-----------|--------|
+| IsCanceled | drop | target | _to decide_ | the final outcome of the booking, known only after the price is set |
+| ReservationStatus | drop | drop | _to decide_ | the outcome written in words (Canceled / No-Show = 100% canceled, Check-Out = 0%) |
+| ReservationStatusDate | drop | drop | _to decide_ | the date the final status was set |
+| AssignedRoomType | drop | drop | _to decide_ | decided at check-in, after the price; canceled bookings never reach check-in |
+| RequiredCarParkingSpaces | _depends on prediction point_ | drop | _to decide_ | recorded for guests who arrive (0% canceled with parking) |
+| TotalOfSpecialRequests | _depends on prediction point_ | drop | _to decide_ | stored as the final count, which grows until arrival |
+| BookingChanges | _depends on prediction point_ | drop | _to decide_ | counts changes until check-in or cancellation |
+| Country | _to decide_ | kept, flagged | _to decide_ | 22 of 24 rows with no country were canceled (92%): it may be completed at check-in |
+
+All other columns are kept for classification (list in `docs/classification_milestone1.md`).
+
 ## Separation of steps
-(preprocessing / feature engineering / PCA-LDA / tuning / final test)
+- **Cleaning** (`src/preprocessing/clean.py`) runs before the split. It uses fixed rules only (duplicates,
+  0 guests, 0 nights, ADR > 1,000, Babies > 2) and learns nothing from the data.
+- **Duplicates** are removed before the split, so copies of one booking cannot be in both train and test.
+- **Split** (`src/data/split.py`): stratified 70/15/15, seed 42. The test set is not used until the final evaluation.
+- **Preprocessing** (`src/classification/features.py`): Agent → `NoAgent` category, missing-value filling,
+  scaling and one-hot encoding are all inside one scikit-learn Pipeline, fitted on the training rows only and
+  then applied unchanged to validation, test and new bookings.
+- **Target EDA** uses the training split only.
+- **Tuning**: cross-validation inside the training set (Decision Tree `max_depth`: 5-fold CV on train).
+- **PCA / LDA**: _to be added by the PCA/LDA owner_ (must be fitted inside the pipeline on training data).
