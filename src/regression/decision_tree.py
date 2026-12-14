@@ -22,7 +22,8 @@ val_df = pd.read_csv(ROOT_DIR / "data" / "processed" / "val.csv")
 
 TARGET = "ADR"
 DROP_COLS = [
-    c for c in ["ADR", "IsCanceled", "ReservationStatus", "ReservationStatusDate"]
+    c for c in ["ADR", "IsCanceled", "ReservationStatus", "ReservationStatusDate", "AssignedRoomType",
+                "BookingChanges",   "DaysInWaitingList","RequiredCarParkingSpaces",  "TotalOfSpecialRequests" ]
     if c in train_df.columns
 ]
 
