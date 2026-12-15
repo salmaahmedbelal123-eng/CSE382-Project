@@ -1,0 +1,5 @@
+model,version,tuner,cv_f1,accuracy,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp,seconds,best_params
+logistic_regression,baseline,none,,0.7207,0.5647,0.3288,0.4156,0.7764,0.5618,4945,609,1613,790,0.2,default
+random_forest,baseline,none,,0.7744,0.6562,0.5314,0.5873,0.8417,0.6963,4885,669,1126,1277,0.5,default
+logistic_regression,tuned,grid_search,0.598,0.6971,0.499,0.7499,0.5993,0.7777,0.5481,3745,1809,601,1802,4.6,"{'C': 0.1, 'class_weight': 'balanced', 'solver': 'liblinear'}"
+random_forest,tuned,optuna,0.6537,0.7431,0.5494,0.831,0.6615,0.8508,0.7054,3916,1638,406,1997,31.0,"{'n_estimators': 350, 'max_depth': 25, 'min_samples_split': 4, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'class_weight': 'balanced'}"

@@ -2,10 +2,10 @@
 
 Author: Lujy (classification part)
 """
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.ensemble import HistGradientBoostingClassifier
+
 SEED = 42
 
 
