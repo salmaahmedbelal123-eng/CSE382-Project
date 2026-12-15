@@ -1,0 +1,72 @@
+{
+  "model": "KNeighborsRegressor",
+  "prediction_point": "booking time",
+  "dropped_columns": [
+    "ADR",
+    "IsCanceled",
+    "ReservationStatus",
+    "ReservationStatusDate",
+    "AssignedRoomType",
+    "BookingChanges",
+    "DaysInWaitingList",
+    "RequiredCarParkingSpaces",
+    "TotalOfSpecialRequests"
+  ],
+  "n_input_features": 30,
+  "search_space": {
+    "model__n_neighbors": [
+      3,
+      5,
+      7,
+      11,
+      15,
+      21,
+      31,
+      51
+    ],
+    "model__weights": [
+      "uniform",
+      "distance"
+    ],
+    "model__p": [
+      1,
+      2
+    ]
+  },
+  "optimization_metric": "neg_root_mean_squared_error",
+  "baseline": {
+    "cv": {
+      "MAE": 14.192287963212337,
+      "MSE": 502.36759658561175,
+      "RMSE": 22.411956098730712,
+      "R2": 0.7069446244386758
+    },
+    "val": {
+      "MAE": 13.81918562272213,
+      "MSE": 482.2872109277366,
+      "RMSE": 21.9610384756217,
+      "R2": 0.7145710669961182
+    },
+    "train_time_sec": 12.22
+  },
+  "tuned": {
+    "best_params": {
+      "model__n_neighbors": 11,
+      "model__p": 1,
+      "model__weights": "distance"
+    },
+    "cv": {
+      "MAE": 13.018648504693289,
+      "MSE": 445.94384585865936,
+      "RMSE": 21.116617627404807,
+      "R2": 0.7398477264360386
+    },
+    "val": {
+      "MAE": 12.502937851432321,
+      "MSE": 423.2609979203803,
+      "RMSE": 20.57330789932383,
+      "R2": 0.7495041703756187
+    },
+    "tuning_time_sec": 419.01
+  }
+}

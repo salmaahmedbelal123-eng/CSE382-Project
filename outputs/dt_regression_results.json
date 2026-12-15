@@ -1,0 +1,78 @@
+{
+  "model": "DecisionTreeRegressor",
+  "search_space": {
+    "model__max_depth": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      null
+    ],
+    "model__min_samples_split": [
+      2,
+      5,
+      10,
+      20,
+      50
+    ],
+    "model__min_samples_leaf": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "model__max_features": [
+      null,
+      "sqrt",
+      "log2",
+      0.8
+    ],
+    "model__ccp_alpha": [
+      0.0,
+      0.001,
+      0.01,
+      0.1
+    ]
+  },
+  "optimization_metric": "neg_root_mean_squared_error",
+  "baseline": {
+    "cv": {
+      "MAE": 11.442077506239714,
+      "MSE": 492.80184331304474,
+      "RMSE": 22.19638846731893,
+      "R2": 0.712568049294455
+    },
+    "val": {
+      "MAE": 10.799260250034413,
+      "MSE": 448.5980033125755,
+      "RMSE": 21.180132277976345,
+      "R2": 0.7345091337029761
+    },
+    "train_time_sec": 6.95
+  },
+  "tuned": {
+    "best_params": {
+      "model__min_samples_split": 50,
+      "model__min_samples_leaf": 5,
+      "model__max_features": null,
+      "model__max_depth": 25,
+      "model__ccp_alpha": 0.001
+    },
+    "cv": {
+      "MAE": 11.887871476022752,
+      "MSE": 379.47950254884984,
+      "RMSE": 19.479587410818034,
+      "R2": 0.7785725786443487
+    },
+    "val": {
+      "MAE": 11.558317655547944,
+      "MSE": 366.4315519699146,
+      "RMSE": 19.142401938364856,
+      "R2": 0.7831371752600745
+    },
+    "tuning_time_sec": 8.04
+  }
+}
