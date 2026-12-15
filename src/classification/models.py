@@ -1,6 +1,6 @@
 """The classification models for Milestone 1 (default settings = untuned baseline).
 
-Author: Lujy (classification part)
+Author: Lujy (randomForest & LogisticRegression) & Salma ()
 """
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
