@@ -88,7 +88,7 @@ if task == "Regression":
         "Dataset & Leakage Audit",
     ])
 
-    # --- TAB 1: MODEL COMPARISON ---
+    # TAB 1: MODEL COMPARISON
     with tab_comp:
         st.subheader("Baseline vs. Tuned (Validation Set)")
         rows = []
@@ -115,7 +115,7 @@ if task == "Regression":
             st.dataframe(pd.DataFrame(test_res).T.round(4), width="stretch")
             st.success("Selected Deployed Model: **XGBoost (Tuned)** — lowest Test RMSE (€15.05) and highest Test R² (0.869).")
 
-    # --- TAB 2: HYPERPARAMETER TUNING ---
+    # TAB 2: HYPERPARAMETER TUNING
     with tab_tune:
         st.subheader(f"Hyperparameter Tuning — {selected_model}")
         if active_res and "tuned" in active_res:
@@ -128,7 +128,7 @@ if task == "Regression":
         else:
             st.warning(f"Results file `{MODEL_REGISTRY[selected_model]}` not found in `outputs/`.")
 
-    # --- TAB 3: DATASET & LEAKAGE AUDIT ---
+    # TAB 3: DATASET & LEAKAGE AUDIT
     with tab_data:
         st.subheader("Processed Dataset Splits")
         c1, c2, c3, c4 = st.columns(4)
