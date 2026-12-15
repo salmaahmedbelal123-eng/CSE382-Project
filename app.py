@@ -38,7 +38,7 @@ def load_json(filename: str):
     return None
 
 # --- SIDEBAR NAVIGATION (3 MAIN PROJECT TASKS) ---
-st.sidebar.title("City Hotel (H2) ML")
+st.sidebar.title("City Hotel ML")
 st.sidebar.caption("CSE382 End-to-End Project")
 
 task = st.sidebar.radio(
