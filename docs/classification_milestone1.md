@@ -18,27 +18,27 @@ input if its value was already known at that moment.
 | BookingChanges | Counts changes "before check-in or cancellation", so it keeps growing after booking time (indirect). |
 | RequiredCarParkingSpaces | Only guests who actually arrive end up with parking, so canceled bookings are almost always 0 (indirect). |
 | TotalOfSpecialRequests | Requests are added over time and the dataset stores the final count (indirect). |
+| DaysInWaitingList | Days the booking waited before confirmation. When the booking is made, this wait has not happened yet (indirect). Same decision as regression. |
 
 **Kept (known at booking time):** LeadTime, ArrivalDateYear / Month / WeekNumber / DayOfMonth,
 StaysInWeekendNights, StaysInWeekNights, Adults, Children, Babies, Meal, Country, MarketSegment,
 DistributionChannel, IsRepeatedGuest, PreviousCancellations, PreviousBookingsNotCanceled,
-ReservedRoomType, DepositType, Agent, DaysInWaitingList, CustomerType, ADR, has_company.
+ReservedRoomType, DepositType, Agent, CustomerType, ADR, has_company.
 
 **Borderline, kept on purpose (to confirm with the team):**
 - ADR: stored as the final average daily rate, but it comes from the rate plan chosen at booking.
-- DaysInWaitingList: the waiting list ends when the booking is confirmed, so it is known early.
 - DepositType: known at booking. "Non Refund" is strongly linked to cancellation in this data. That is a real pattern, not leakage.
 
 ## 3. Preprocessing (inside one scikit-learn Pipeline)
-- Numeric columns: missing values filled with the training mean, then standardized.
+- Numeric columns: missing values filled with the most frequent training value, then standardized.
 - Text columns: missing values filled with the most frequent training value, then one-hot encoded
   (categories under 1% of rows are merged into one "infrequent" column; unseen categories do not crash).
-- Agent: already one-hot encoded by the team's preprocessing step (missing = booking without an agent, kept as its own category `NoAgent`).
+- Agent: agent IDs are treated as categories and one-hot encoded inside the pipeline (missing = booking without an agent, kept as its own category `NoAgent`). The rule is shared with the other tasks in `src/preprocessing/feature_matrix.py`.
 - Same split as the team (stratified 70/15/15, seed 42, files in `data/processed/`).
 
 ## 4. Preliminary leakage audit (classification)
 - **Direct leakage:** ReservationStatus and ReservationStatusDate are removed.
-- **Indirect leakage:** AssignedRoomType, BookingChanges, RequiredCarParkingSpaces and TotalOfSpecialRequests
+- **Indirect leakage:** AssignedRoomType, BookingChanges, RequiredCarParkingSpaces, TotalOfSpecialRequests and DaysInWaitingList
   are removed because their stored values are only final after the booking has progressed.
 - **Preprocessing leakage:** filling, scaling and encoding are learned on training rows only, because they sit inside the Pipeline.
 - **Test set:** not used in Milestone 1. It stays untouched for the final evaluation.

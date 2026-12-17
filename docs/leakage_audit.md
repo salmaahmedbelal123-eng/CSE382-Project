@@ -3,7 +3,7 @@
 ## Prediction points
 - **Classification (IsCanceled):** at the moment the booking is created (before check-in, cancellation or any
   later change). Details: `docs/classification_milestone1.md`.
-- **Regression (ADR):** _to be decided by the regression owner._
+- **Regression (ADR):** at the moment the booking is created, the same point as classification (recorded in the regression results files as `"prediction_point": "booking time"`).
 - **Clustering:** _to be decided by the clustering owner._ Rule from the specification: clusters must be found
   from booking attributes only, without an outcome, and their parameters must not be chosen with the target labels.
 
@@ -17,12 +17,16 @@ Evidence: `notebooks/01_eda_and_cleaning.ipynb`, sections 6, 9 and 10, and `outp
 | ReservationStatus | drop | drop | _to decide_ | the outcome written in words (Canceled / No-Show = 100% canceled, Check-Out = 0%) |
 | ReservationStatusDate | drop | drop | _to decide_ | the date the final status was set |
 | AssignedRoomType | drop | drop | _to decide_ | decided at check-in, after the price; canceled bookings never reach check-in |
-| RequiredCarParkingSpaces | _depends on prediction point_ | drop | _to decide_ | recorded for guests who arrive (0% canceled with parking) |
-| TotalOfSpecialRequests | _depends on prediction point_ | drop | _to decide_ | stored as the final count, which grows until arrival |
-| BookingChanges | _depends on prediction point_ | drop | _to decide_ | counts changes until check-in or cancellation |
+| RequiredCarParkingSpaces | drop | drop | _to decide_ | recorded for guests who arrive (0% canceled with parking) |
+| TotalOfSpecialRequests | drop | drop | _to decide_ | stored as the final count, which grows until arrival |
+| BookingChanges | drop | drop | _to decide_ | counts changes until check-in or cancellation |
+| DaysInWaitingList | drop | drop | _to decide_ | days waited before confirmation: not yet known when the booking is made |
 | Country | _to decide_ | kept, flagged | _to decide_ | 22 of 24 rows with no country were canceled (92%): it may be completed at check-in |
 
 All other columns are kept for classification (list in `docs/classification_milestone1.md`).
+Both supervised tasks use the same timing rule: every column not known when the booking is made is dropped.
+The lists live in ONE place, `src/preprocessing/feature_matrix.py` (`REGRESSION_DROP_COLS`, `CLASSIFICATION_DROP_COLS`),
+and every script (models, PCA, LDA, app) imports them from there.
 
 ## Separation of steps
 - **Cleaning** (`src/preprocessing/clean.py`) runs before the split. It uses fixed rules only (duplicates,

@@ -3,44 +3,27 @@
 
 Author: Lujy (classification part)
 """
-from pathlib import Path
-
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
-ROOT = Path(__file__).resolve().parents[2]      # the project root folder
+from src.data.loader import PROJECT_ROOT as ROOT    # the project root folder
+from src.preprocessing.feature_matrix import (CLASSIFICATION_DROP_COLS, agent_to_category,
+                                              clean_agent)
+
 PROCESSED = ROOT / "data" / "processed"         # where train.csv / val.csv / test.csv live
 TARGET = "IsCanceled"
 
 # PREDICTION POINT: we predict at the moment the booking is made.
 # So we remove every column that is only known LATER (see docs/classification_milestone1.md).
-LEAKY_COLUMNS = [
-    "ReservationStatus",         # says "Canceled" / "Check-Out" -> it IS the answer
-    "ReservationStatusDate",     # the date of that final status -> same problem
-    "AssignedRoomType",          # decided at check-in; canceled bookings never get there
-    "BookingChanges",            # counts changes until check-in OR cancellation
-    "RequiredCarParkingSpaces",  # only guests who really arrive end up with parking
-    "TotalOfSpecialRequests",    # grows during the stay; final value is stored
-]
-
-
-def clean_agent(a):
-    """Missing agent = booking made without an agent -> its own category 'NoAgent'."""
-    if pd.isna(a) or str(a).strip() == "NULL":
-        return "NoAgent"
-    return str(int(float(a)))
-
-
-def agent_to_category(X):
-    """Pipeline step: agent IDs -> text categories ("9", "14", "NoAgent").
-
-    It is a fixed rule (nothing is learned), and because it sits inside the pipeline it is
-    applied in exactly the same way to training data and to a new booking in the application.
-    """
-    return pd.DataFrame(X).apply(lambda col: col.map(clean_agent)).astype(str)
+# The list lives in src/preprocessing/feature_matrix.py so every task uses the same one:
+#   ReservationStatus, ReservationStatusDate, AssignedRoomType, BookingChanges,
+#   RequiredCarParkingSpaces, TotalOfSpecialRequests, DaysInWaitingList
+# clean_agent() and agent_to_category() (Agent IDs -> categories, missing -> "NoAgent")
+# are imported from there too.
+LEAKY_COLUMNS = [c for c in CLASSIFICATION_DROP_COLS if c != TARGET]
 
 
 def load_split(name):
