@@ -1,6 +1,6 @@
 """One function that computes every metric the project asks for.
 
-Author: Lujy (classification part)
+Author: Lujy (randomForest & LogisticRegression) & Salma ()
 """
 from sklearn.metrics import (accuracy_score, average_precision_score, confusion_matrix,
                              f1_score, precision_score, recall_score, roc_auc_score)

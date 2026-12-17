@@ -1,15 +1,8 @@
 """Train UNTUNED (default settings) classification models and score them on the
-TRAINING set (to see overfitting) and the VALIDATION set. The test set is not used.
+TRAINING set (to see overfitting) and the VALIDATION set.
 
-Run from the project root folder:
-    python -m src.classification.train
 
-Outputs:
-    outputs/classification/baseline_results.csv
-    outputs/classification/figures/<model>_baseline_confusion_matrix.png
-    outputs/classification/figures/<model>_baseline_precision_recall.png
-
-Author: Lujy (classification part)
+Author: Lujy (randomForest & LogisticRegression) & Salma ()
 """
 import time
 
