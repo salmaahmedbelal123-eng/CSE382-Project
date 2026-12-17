@@ -1,0 +1,11 @@
+feature,lda_weight
+cat__ArrivalDateMonth_December,2.8457603731319456
+cat__ArrivalDateMonth_January,-2.6663534987161364
+cat__ArrivalDateMonth_November,2.294274030808523
+cat__ArrivalDateMonth_February,-2.11801337267026
+cat__ArrivalDateMonth_October,1.8694350614534159
+cat__ArrivalDateMonth_March,-1.6561345414905717
+num__ArrivalDateWeekNumber,-1.4919687588750734
+cat__DepositType_Non Refund,1.2697647831939725
+cat__DepositType_No Deposit,-1.2696340956731247
+cat__ArrivalDateMonth_September,1.2378700832044178

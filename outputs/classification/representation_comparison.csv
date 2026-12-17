@@ -1,0 +1,7 @@
+model,representation,n_features,cv_f1,cv_f1_std,cv_roc_auc,cv_accuracy,val_accuracy,val_precision,val_recall,val_f1,val_roc_auc,val_pr_auc,val_tn,val_fp,val_fn,val_tp,seconds
+logistic_regression,original,78,0.4336,0.0122,0.7807,0.7303,0.7205,0.5642,0.3275,0.4144,0.7766,0.5617,4946,608,1616,787,1.5
+logistic_regression,pca,33,0.4085,0.0136,0.7681,0.7226,0.7162,0.5547,0.3059,0.3943,0.7676,0.5334,4964,590,1668,735,1.1
+logistic_regression,lda,1,0.4384,0.0117,0.7778,0.7295,0.7192,0.5586,0.335,0.4188,0.7738,0.5617,4918,636,1598,805,1.5
+hist_gradient_boosting,original,78,0.5648,0.006,0.8403,0.7712,0.7737,0.6678,0.4985,0.5709,0.8449,0.6949,4958,596,1205,1198,3.6
+hist_gradient_boosting,pca,33,0.5154,0.0069,0.8175,0.7576,0.7582,0.6517,0.4282,0.5168,0.8213,0.6574,5004,550,1374,1029,2.9
+hist_gradient_boosting,lda,1,0.4458,0.0053,0.7749,0.7268,0.721,0.5602,0.3541,0.434,0.7713,0.5573,4886,668,1552,851,2.0
