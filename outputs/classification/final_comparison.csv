@@ -1,0 +1,9 @@
+model,version,tuner,cv_f1,val_accuracy,val_precision,val_recall,val_f1,val_roc_auc,val_pr_auc,best_params,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc,test_pr_auc,test_tn,test_fp,test_fn,test_tp
+logistic_regression,baseline,none,,0.7205,0.5642,0.3275,0.4144,0.7766,0.5617,default,,,,,,,,,,
+logistic_regression,tuned,grid_search,0.5984,0.6969,0.4988,0.7486,0.5987,0.7779,0.5485,"{'C': 1.0, 'class_weight': 'balanced', 'solver': 'lbfgs'}",0.6997,0.502,0.7428,0.5991,0.7829,0.5719,3782.0,1771.0,618.0,1785.0
+decision_tree,baseline,none,,0.7357,0.5614,0.571,0.5661,0.6919,0.453,default,,,,,,,,,,
+decision_tree,tuned,random_search,0.6309,0.6985,0.5005,0.8685,0.635,0.8013,0.5969,"{'min_samples_split': 2, 'min_samples_leaf': 2, 'max_depth': 10, 'criterion': 'entropy', 'class_weight': 'balanced'}",0.7014,0.5033,0.8581,0.6345,0.8069,0.6082,3518.0,2035.0,341.0,2062.0
+random_forest,baseline,none,,0.7714,0.6513,0.5231,0.5802,0.8425,0.6959,default,,,,,,,,,,
+random_forest,tuned,optuna,0.6533,0.7453,0.5522,0.8281,0.6626,0.851,0.7065,"{'n_estimators': 350, 'max_depth': 25, 'min_samples_split': 3, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'class_weight': 'balanced'}",0.7476,0.5554,0.824,0.6635,0.8516,0.7093,3968.0,1585.0,423.0,1980.0
+hist_gradient_boosting,baseline,none,,0.7737,0.6678,0.4985,0.5709,0.8449,0.6949,default,,,,,,,,,,
+hist_gradient_boosting,tuned,optuna,0.6536,0.7309,0.5342,0.8519,0.6566,0.8462,0.6943,"{'learning_rate': 0.0537683213782267, 'max_iter': 400, 'max_leaf_nodes': 43, 'min_samples_leaf': 51, 'l2_regularization': 1.5432040511236036, 'class_weight': 'balanced'}",0.7335,0.5372,0.8502,0.6584,0.8496,0.7087,3793.0,1760.0,360.0,2043.0

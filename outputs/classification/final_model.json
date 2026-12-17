@@ -1,0 +1,62 @@
+{
+  "task": "classification",
+  "target": "IsCanceled",
+  "prediction_point": "booking time",
+  "selected_model": "random_forest",
+  "selection_rule": "tuned model with the highest validation F1 (ties: validation ROC-AUC)",
+  "best_params": {
+    "n_estimators": 350,
+    "max_depth": 25,
+    "min_samples_split": 3,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced"
+  },
+  "decision_threshold": 0.5,
+  "validation": {
+    "accuracy": 0.7453,
+    "precision": 0.5522,
+    "recall": 0.8281,
+    "f1": 0.6626,
+    "roc_auc": 0.851,
+    "pr_auc": 0.7065
+  },
+  "test": {
+    "accuracy": 0.7476,
+    "precision": 0.5554,
+    "recall": 0.824,
+    "f1": 0.6635,
+    "roc_auc": 0.8516,
+    "pr_auc": 0.7093,
+    "tn": 3968,
+    "fp": 1585,
+    "fn": 423,
+    "tp": 1980
+  },
+  "input_columns": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "DepositType",
+    "Agent",
+    "CustomerType",
+    "ADR",
+    "has_company"
+  ],
+  "artifact": "artifacts\\classification_model.joblib"
+}
