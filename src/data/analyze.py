@@ -1,55 +1,128 @@
-"""Dataset information and analysis results for `python main.py analyze`."""
-import runpy
+"""Dataset information and EDA for `python main.py analyze`.
 
+    python main.py analyze             print the dataset summary
+    python main.py analyze --figures   also save the EDA figures and tables in outputs/eda/
+
+Plots and statistics about the data use the TRAIN split only.
+"""
+import matplotlib
+matplotlib.use("Agg")   # save the figures to files without opening windows
+import matplotlib.pyplot as plt
 import pandas as pd
 
 from src.data.loader import PROJECT_ROOT, load_h2
 from src.data.split import make_splits
 from src.preprocessing.clean import clean
 
-FIGURES = PROJECT_ROOT / "outputs" / "figures"
+OUT_DIR = PROJECT_ROOT / "outputs" / "eda"
+
+# number columns we checked for skew and outliers
+SKEW_COLS = ["LeadTime", "ADR", "StaysInWeekendNights", "StaysInWeekNights", "Adults", "Children",
+             "Babies", "PreviousCancellations", "PreviousBookingsNotCanceled", "BookingChanges",
+             "DaysInWaitingList", "RequiredCarParkingSpaces", "TotalOfSpecialRequests"]
 
 
-def section(title: str) -> None:
-    print(f"\n=== {title} " + "=" * max(0, 60 - len(title)))
+def variable_overview(raw):
+    """Type, number of different values, missing values and range of every column."""
+    raw = raw.copy()
+    for col in raw.select_dtypes(include="object").columns:
+        raw[col] = raw[col].str.strip()
+    table = pd.DataFrame({
+        "type": raw.dtypes.astype(str),
+        "unique_values": raw.nunique(),
+        "missing": raw.isna().sum() + (raw == "NULL").sum(),   # Agent and Company use the text "NULL"
+    })
+    numbers = raw.select_dtypes(include="number")
+    table["min"] = numbers.min()
+    table["max"] = numbers.max()
+    return table
 
 
-def run(make_figures: bool = False) -> None:
+def skew_and_outliers(train):
+    """Skewness and share of outliers (1.5 x IQR rule) of the number columns."""
+    rows = []
+    for col in SKEW_COLS:
+        values = train[col]
+        q1, q3 = values.quantile(0.25), values.quantile(0.75)
+        iqr = q3 - q1
+        outliers = (values < q1 - 1.5 * iqr) | (values > q3 + 1.5 * iqr)
+        rows.append({"column": col, "skew": round(values.skew(), 2),
+                     "percent_zero": round((values == 0).mean() * 100, 1),
+                     "percent_outliers": round(outliers.mean() * 100, 2), "max": values.max()})
+    return pd.DataFrame(rows)
+
+
+def plot_targets(train):
+    """The two targets: ADR distribution and how many bookings are canceled."""
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+
+    axes[0].hist(train["ADR"], bins=60, color="steelblue")
+    axes[0].set_title("ADR distribution (train)")
+    axes[0].set_xlabel("ADR (EUR per night)")
+    axes[0].set_ylabel("Bookings")
+
+    counts = train["IsCanceled"].value_counts().sort_index()
+    axes[1].bar(["Not canceled (0)", "Canceled (1)"], counts.values, color=["steelblue", "indianred"])
+    for i, n in enumerate(counts.values):
+        axes[1].text(i, n, f"{n:,} ({n / counts.sum():.0%})", ha="center", va="bottom")
+    axes[1].set_ylim(0, counts.max() * 1.15)
+    axes[1].set_title("IsCanceled (train)")
+    axes[1].set_ylabel("Bookings")
+
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "targets.png", dpi=150)
+    plt.close(fig)
+
+
+def plot_leakage_check(train):
+    """Two columns that look harmless but are only filled in for guests who actually arrive."""
+    parking = train["RequiredCarParkingSpaces"].gt(0).map({False: "0 spaces", True: "1 or more"})
+    room = (train["AssignedRoomType"] != train["ReservedRoomType"]).map({False: "same room",
+                                                                          True: "different room"})
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+    for ax, groups, title in [(axes[0], parking, "RequiredCarParkingSpaces"),
+                              (axes[1], room, "AssignedRoomType vs ReservedRoomType")]:
+        rate = train.groupby(groups)["IsCanceled"].mean() * 100
+        ax.bar(rate.index, rate.values, color="indianred")
+        for i, r in enumerate(rate.values):
+            ax.text(i, r, f"{r:.0f}%", ha="center", va="bottom")
+        ax.set_title(title)
+        ax.set_ylabel("Canceled (%)")
+        ax.set_ylim(0, 100)
+    fig.suptitle("Cancel rate by group (train): these columns are filled in after the booking")
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "leakage_check.png", dpi=150)
+    plt.close(fig)
+
+
+def run(make_figures=False):
     raw = load_h2()
-
-    section("Dataset (H2.csv, City Hotel)")
     print(f"Rows: {len(raw):,}   Columns: {raw.shape[1]}")
     print(f"Arrival years: {raw['ArrivalDateYear'].min()}-{raw['ArrivalDateYear'].max()}")
-    kinds = raw.dtypes.map(lambda t: "numeric" if pd.api.types.is_numeric_dtype(t) else "text")
-    print(f"Numeric columns: {(kinds == 'numeric').sum()}   Text columns: {(kinds == 'text').sum()}")
 
-    section("Missing values (raw, 'NULL' text counted as missing)")
-    stripped = raw.apply(lambda s: s.str.strip() if s.dtype == object else s)
-    missing = stripped.isna().sum() + (stripped == "NULL").sum()
-    missing = missing[missing > 0].sort_values(ascending=False)
-    for col, n in missing.items():
-        print(f"{col:12s} {n:>7,d}  ({n / len(raw) * 100:.2f}%)")
+    overview = variable_overview(raw)
+    print("\nMissing values in the raw data:")
+    print(overview.loc[overview["missing"] > 0, "missing"].to_string())
 
-    section("Cleaning (src/preprocessing/clean.py)")
-    df, log, _ = clean(raw)
-    for step, rows in log:
-        print(f"{step:28s} {rows:>7,d}")
+    df, steps = clean(raw)
+    print("\nCleaning steps:")
+    for step, rows in steps:
+        print(f"  {step:28s} {rows:>7,d}")
 
-    section("Train / validation / test split (stratified, seed 42)")
-    parts = dict(zip(["train", "validation", "test"], make_splits(df)))
-    for name, part in parts.items():
-        print(f"{name:10s} rows={len(part):>6,d}  cancel rate={part['IsCanceled'].mean():.3f}")
+    train, val, test = make_splits(df)
+    print("\nSplit (stratified on IsCanceled, seed 42):")
+    for name, part in [("train", train), ("validation", val), ("test", test)]:
+        print(f"  {name:10s} rows={len(part):>6,d}  cancel rate={part['IsCanceled'].mean():.3f}")
 
-    train = parts["train"]
-    section("Targets (train only)")
-    print(f"ADR: mean {train['ADR'].mean():.1f}, median {train['ADR'].median():.1f}, "
-          f"min {train['ADR'].min():.0f}, max {train['ADR'].max():.0f}, skew {train['ADR'].skew():.2f}")
-    print(f"IsCanceled: {train['IsCanceled'].mean() * 100:.1f}% canceled")
+    print(f"\nADR (train): mean {train['ADR'].mean():.1f}, median {train['ADR'].median():.1f}, "
+          f"skew {train['ADR'].skew():.2f}")
+    print(f"IsCanceled (train): {train['IsCanceled'].mean() * 100:.1f}% canceled")
 
     if make_figures:
-        section("Regenerating EDA figures")
-        runpy.run_module("src.eda.make_preprocessing_figures", run_name="__main__")
-
-    section("Figures (outputs/figures)")
-    for f in sorted(FIGURES.glob("*.png")):
-        print(f.name)
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+        overview.to_csv(OUT_DIR / "variable_overview.csv")
+        pd.DataFrame(steps, columns=["step", "rows_left"]).to_csv(OUT_DIR / "cleaning_steps.csv", index=False)
+        skew_and_outliers(train).to_csv(OUT_DIR / "skew_outliers.csv", index=False)
+        plot_targets(train)
+        plot_leakage_check(train)
+        print("\nSaved the EDA figures and tables in", OUT_DIR)
