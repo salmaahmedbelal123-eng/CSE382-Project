@@ -1,16 +1,11 @@
-"""Hyperparameter tuning of the four classification models.
+"""
 
-Run from the project root (after train.py):
-    python -m src.classification.tune
+    Logistic Regression     GridSearchCV         (tries every combination) lujy
+    Decision Tree           RandomizedSearchCV   (40 random combinations)  salma
+    Random Forest           Optuna               (20 trials)  lujy
+    HistGradientBoosting    Optuna               (25 trials)  salma
 
-    Logistic Regression     GridSearchCV         (tries every combination)
-    Decision Tree           RandomizedSearchCV   (40 random combinations)
-    Random Forest           Optuna               (20 trials)
-    HistGradientBoosting    Optuna               (25 trials)
 
-All of them use 3-fold stratified CV on the training set and maximize F1.
-The best setting is then scored once on the validation set. The test set is not used.
-Output: outputs/classification/tuning_results.csv
 """
 import time
 
