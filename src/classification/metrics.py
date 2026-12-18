@@ -1,13 +1,9 @@
-"""One function that computes every metric the project asks for.
-
-Author: Lujy (randomForest & LogisticRegression) & Salma ()
-"""
-from sklearn.metrics import (accuracy_score, average_precision_score, confusion_matrix,
-                             f1_score, precision_score, recall_score, roc_auc_score)
+# All the classification metrics we report (class 1 = canceled)
+from sklearn.metrics import (accuracy_score, average_precision_score, confusion_matrix, f1_score,
+                             precision_score, recall_score, roc_auc_score)
 
 
 def evaluate(pipeline, X, y):
-    """Return all classification metrics (class 1 = canceled)."""
     pred = pipeline.predict(X)
     proba = pipeline.predict_proba(X)[:, 1]          # probability of "canceled"
     tn, fp, fn, tp = confusion_matrix(y, pred).ravel()
