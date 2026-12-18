@@ -8,6 +8,7 @@ TARGET_ADR = "ADR"
 TARGET_CANCEL = "IsCanceled"
 
 OUTCOME_COLS = ["IsCanceled", "ReservationStatus", "ReservationStatusDate"]
+
 NOT_KNOWN_AT_BOOKING = [
     "AssignedRoomType",
     "BookingChanges",
@@ -15,21 +16,25 @@ NOT_KNOWN_AT_BOOKING = [
     "TotalOfSpecialRequests",
     "DaysInWaitingList",
 ]
+
 REGRESSION_DROP_COLS = [TARGET_ADR] + OUTCOME_COLS + NOT_KNOWN_AT_BOOKING
 CLASSIFICATION_DROP_COLS = OUTCOME_COLS + NOT_KNOWN_AT_BOOKING
 
 
 def clean_agent(a):
+    
     if pd.isna(a) or str(a).strip() == "NULL":
         return "NoAgent"
     return str(int(float(a)))
 
 
 def agent_to_category(X):
+    
     return pd.DataFrame(X).apply(lambda col: col.map(clean_agent)).astype(str)
 
 
 def split_columns(X):
+    
     agent_cols = [c for c in X.columns if c == "Agent"]
     numeric_cols = [c for c in X.columns if c != "Agent" and pd.api.types.is_numeric_dtype(X[c])]
     text_cols = [c for c in X.columns if c != "Agent" and c not in numeric_cols]
@@ -37,6 +42,7 @@ def split_columns(X):
 
 
 def build_preprocessor(numeric_cols, text_cols, agent_cols):
+    
     numbers = Pipeline([("fill", SimpleImputer(strategy="mean")),
                         ("scale", StandardScaler())])
     texts = Pipeline([("fill", SimpleImputer(strategy="most_frequent")),

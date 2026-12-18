@@ -37,6 +37,7 @@ def load_regression_test():
 
 
 def make_pipeline(X_train, model, n_components=None):
+    
     numeric_cols, text_cols, agent_cols = split_columns(X_train)
     steps = [("prep", build_preprocessor(numeric_cols, text_cols, agent_cols))]
     if n_components is not None:
@@ -52,11 +53,13 @@ def eval_metrics(y_true, y_pred):
 
 
 def cv_summary(cv_result):
+    
     return {"MAE": float(-cv_result["test_mae"].mean()), "MSE": float(-cv_result["test_mse"].mean()),
             "RMSE": float(-cv_result["test_rmse"].mean()), "R2": float(cv_result["test_r2"].mean())}
 
 
 def best_cv_scores(search):
+    
     res, i = search.cv_results_, search.best_index_
     return {"MAE": float(-res["mean_test_mae"][i]), "MSE": float(-res["mean_test_mse"][i]),
             "RMSE": float(-res["mean_test_rmse"][i]), "R2": float(res["mean_test_r2"][i])}
