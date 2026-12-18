@@ -7,7 +7,8 @@
   "artifact": "artifacts/xgb_regressor_tuned.joblib",
   "validation_rmse": {
     "Decision Tree": 19.216992321090245,
-    "XGBoost": 15.16113095343757
+    "XGBoost": 15.16113095343757,
+    "KNN": 20.590135865123457
   },
   "test": {
     "MAE": 8.900489811771717,
