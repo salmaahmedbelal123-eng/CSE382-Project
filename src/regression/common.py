@@ -1,4 +1,4 @@
-
+import json
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +11,7 @@ from src.preprocessing.feature_matrix import (REGRESSION_DROP_COLS, TARGET_ADR,
                                               build_preprocessor, split_columns)
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
+ARTIFACTS_DIR = ROOT_DIR / "artifacts"
 SEED = 42
 
 SCORING = {
@@ -42,6 +43,23 @@ def cv_summary(cv_result):
             "RMSE": float(-cv_result["test_rmse"].mean()), "R2": float(cv_result["test_r2"].mean())}
 
 
+def best_cv_scores(search):
+    i = search.best_index_
+    res = search.cv_results_
+    return {
+        "MAE": float(-res["mean_test_mae"][i]),
+        "MSE": float(-res["mean_test_mse"][i]),
+        "RMSE": float(-res["mean_test_rmse"][i]),
+        "R2": float(res["mean_test_r2"][i]),
+    }
+
+
+def save_results(filename, data):
+    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+    with open(ARTIFACTS_DIR / filename, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+
 def make_pipeline(X_train, model, n_components=None):
     numeric, categorical, agents = split_columns(X_train)
     steps = [("prep", build_preprocessor(numeric, categorical, agents))]
@@ -49,5 +67,4 @@ def make_pipeline(X_train, model, n_components=None):
         steps.append(("pca", make_pca(n_components)))
     steps.append(("model", model))
     return Pipeline(steps)
-
 
