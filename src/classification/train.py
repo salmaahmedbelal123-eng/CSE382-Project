@@ -21,7 +21,7 @@ def main():
     for name, model in get_models().items():
         pipe = build_pipeline(model, X_train)
         start = time.time()
-        pipe.fit(X_train, y_train)                 # learns from the training rows only
+        pipe.fit(X_train, y_train)                 
         seconds = round(time.time() - start, 1)
 
         train_scores = evaluate(pipe, X_train, y_train)
@@ -30,7 +30,7 @@ def main():
                "train_accuracy": train_scores["accuracy"], "train_f1": train_scores["f1"],
                "train_seconds": seconds}
         if name == "decision_tree":
-            # with no depth limit the tree grows until it memorizes the training data
+     
             row["tree_depth"] = pipe.named_steps["model"].get_depth()
         rows.append(row)
         print(f"{name:24s} train F1 {train_scores['f1']:.3f}  val F1 {val_scores['f1']:.3f}")
