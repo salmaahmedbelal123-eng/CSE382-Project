@@ -21,7 +21,6 @@ SEARCH_SPACE = {
 
 
 def new_model():
-    # n_jobs=1 because the CV folds already run in parallel
     return XGBRegressor(random_state=SEED, tree_method="hist", n_jobs=1)
 
 
@@ -65,6 +64,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
