@@ -1,12 +1,9 @@
-"""PCA analysis for both tasks.   From the repo root:  python src/features/run_pca_analysis.py
-Reads data/processed/train.csv ONLY (never val/test). Writes tables and plots to outputs/.
-Regression uses the team-agreed column list; the classification list is a PROPOSAL.
-"""
+
 import sys
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")  # draw plots to files; set here so importing pca.py never changes the backend
+matplotlib.use("Agg")  
 import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -32,11 +29,11 @@ def main():
 
     summary = []
     for task, cfg in TASKS.items():
-        X = train.drop(columns=cfg["drop"])              # the target is never an input
+        X = train.drop(columns=cfg["drop"])             
         assert cfg["target"] not in X.columns, "the target must never be an input"
         numeric, categorical, agents = split_columns(X)
         prep = build_preprocessor(numeric, categorical, agents)
-        Z = prep.fit_transform(X)                        # fitted on TRAIN only
+        Z = prep.fit_transform(X)                       
 
         table = explained_variance_table(Z)
         k = choose_n_components(table, THRESHOLD)
@@ -47,8 +44,7 @@ def main():
         top_loadings(pca, prep.get_feature_names_out()).to_csv(
             OUT / f"pca_top_loadings_{task}.csv", index=False)
 
-        # kaiser = components with eigenvalue > 1: informal only, because the one-hot
-        # and Agent columns are not standardized. Justify k with the variance threshold.
+     
         summary.append({"task": task, "n_features_before_encoding": X.shape[1],
                         "n_features_after_encoding": Z.shape[1],
                         "k_90pct": choose_n_components(table, 0.90),
