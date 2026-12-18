@@ -13,30 +13,25 @@ TARGET = "IsCanceled"
 
 
 def load_split(name):
-    """Read data/processed/<name>.csv and return X (inputs) and y (IsCanceled)."""
+    
     df = pd.read_csv(DATA_DIR / f"{name}.csv")
     y = df[TARGET]
-    X = df.drop(columns=CLASSIFICATION_DROP_COLS)   # this list already includes the target
+    X = df.drop(columns=CLASSIFICATION_DROP_COLS)  
     return X, y
 
 
 def build_preprocessor(X):
-    """Fill missing values, scale the numbers, one-hot encode the text columns and Agent.
-
-    Nothing is learned here yet. It learns inside pipeline.fit(), on the training rows only.
-    """
-    other = X.drop(columns=["Agent"])          # Agent has its own part below
+   
+    other = X.drop(columns=["Agent"])        
     num_cols = other.select_dtypes(include="number").columns.tolist()
     cat_cols = other.select_dtypes(exclude="number").columns.tolist()
 
     numbers = Pipeline([
-        ("fill", SimpleImputer(strategy="most_frequent")),   # e.g. Children -> 0
+        ("fill", SimpleImputer(strategy="most_frequent")),  
         ("scale", StandardScaler()),
     ])
     texts = Pipeline([
-        ("fill", SimpleImputer(strategy="most_frequent")),   # e.g. Country -> PRT
-        # categories with less than 1% of the rows go into one "infrequent" column,
-        # and a new category we never saw also goes there instead of crashing
+        ("fill", SimpleImputer(strategy="most_frequent")),   
         ("onehot", OneHotEncoder(min_frequency=0.01, handle_unknown="infrequent_if_exist",
                                  sparse_output=False)),
     ])
@@ -53,5 +48,5 @@ def build_preprocessor(X):
 
 
 def build_pipeline(model, X):
-    """preprocessing -> model in one object"""
+
     return Pipeline([("prep", build_preprocessor(X)), ("model", model)])
