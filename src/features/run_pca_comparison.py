@@ -1,12 +1,4 @@
-"""With vs without PCA for two regression models (K-NN and decision tree).
 
-From the repo root, AFTER run_pca_analysis.py:
-    python src/features/run_pca_comparison.py
-
-Controlled experiment: same data, same split, same 5-fold CV, same metrics, same default
-hyperparameters. ONLY the feature representation changes (original vs PCA with k components).
-PCA is fitted inside the pipeline, on training folds only. The test set is not used.
-"""
 import sys
 import time
 from pathlib import Path
