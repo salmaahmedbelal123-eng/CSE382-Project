@@ -22,18 +22,21 @@ st.set_page_config(page_title="City Hotel System", layout="wide")
 
 OUTPUTS_DIR = ROOT_DIR / "outputs"
 CLS_DIR = OUTPUTS_DIR / "classification"
-FIG_DIR = OUTPUTS_DIR / "figures"
+CLU_DIR = OUTPUTS_DIR / "clustering"
+REG_DIR = OUTPUTS_DIR / "regression"
+PCA_DIR = OUTPUTS_DIR / "pca"
+FIG_DIR = OUTPUTS_DIR / "eda"
 DATA_DIR = ROOT_DIR / "data" / "processed"
 ARTIFACTS_DIR = ROOT_DIR / "artifacts"
 
 REG_RESULTS = {
-    "XGBoost": "xgb_regression_results.json",
-    "Decision Tree": "dt_regression_results.json",
-    "KNN": "knn_regression_results.json",
+    "XGBoost": "xgboost_results.json",
+    "Decision Tree": "decision_tree_results.json",
+    "KNN": "knn_results.json",
 }
 REG_ARTIFACTS = {"XGBoost": "xgb_regressor", "Decision Tree": "dt_regressor", "KNN": "knn_regressor"}
 
-# Search spaces of the classification tuning scripts (src/classification/tune_lr_rf.py, tune_dt_hgb.py).
+# Search spaces of the classification tuning scripts (src/classification/tune.py).
 CLS_SEARCH_SPACES = {
     "logistic_regression": {"tuner": "GridSearchCV (3-fold CV, F1)",
                             "space": {"C": [0.01, 0.1, 1.0, 10.0], "class_weight": [None, "balanced"],
@@ -211,7 +214,7 @@ train_df, val_df, test_df = load_splits()
 # ========================================================================================
 if page == "Dataset & Analysis":
     st.title("Dataset & Analysis — City Hotel (H2)")
-    log = load_csv(OUTPUTS_DIR / "tables" / "eda_cleaning_log.csv")
+    log = load_csv(FIG_DIR / "cleaning_steps.csv")
 
     c1, c2, c3, c4, c5 = st.columns(5)
     if log is not None:
@@ -226,11 +229,10 @@ if page == "Dataset & Analysis":
         st.subheader("Cleaning steps (rule-based, before the split)")
         if log is not None:
             st.dataframe(log, hide_index=True, width="stretch")
-        show_image(FIG_DIR / "eda_cleaning_funnel.png")
         st.subheader("Train / validation / test split")
         st.markdown("Stratified on `IsCanceled`, 70 / 15 / 15, seed 42 (`src/data/split.py`). "
                     "The test set is used once, for the final evaluation only.")
-        checks = load_csv(OUTPUTS_DIR / "tables" / "eda_variable_overview.csv")
+        checks = load_csv(FIG_DIR / "variable_overview.csv")
         if checks is not None:
             st.subheader("Variable overview (raw data)")
             st.dataframe(checks, width="stretch")
@@ -257,7 +259,7 @@ if page == "Dataset & Analysis":
 # ========================================================================================
 elif page == "Regression (ADR)":
     st.title("Regression — Average Daily Rate (ADR)")
-    final = load_json(OUTPUTS_DIR / "regression_final_model.json")
+    final = load_json(REG_DIR / "final_model.json")
     if final:
         t = final["test"]
         st.success(f"Deployed model: **{final['selected_model']}** — chosen by "
@@ -284,13 +286,13 @@ elif page == "Regression (ADR)":
                                f"±€{final['test']['MAE']:.2f} (MAE).")
             except Exception as e:
                 st.error(f"Could not load the regression model: {e}")
-                st.code("python src/regression/xgboost_model.py\npython src/evaluation/evaluate_regression.py")
+                st.code("python -m src.regression.xgboost_model\npython -m src.regression.evaluate")
 
     with tab_comp:
         st.subheader("Baseline vs tuned (validation set)")
         rows = []
         for model_name, json_file in REG_RESULTS.items():
-            res = load_json(OUTPUTS_DIR / json_file)
+            res = load_json(REG_DIR / json_file)
             for stage in ["baseline", "tuned"]:
                 if res and stage in res:
                     v, cv = res[stage]["val"], res[stage]["cv"]
@@ -300,24 +302,22 @@ elif page == "Regression (ADR)":
         if rows:
             st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         else:
-            missing_file(OUTPUTS_DIR / "xgb_regression_results.json", "python src/regression/xgboost_model.py")
+            missing_file(REG_DIR / "xgboost_results.json", "python -m src.regression.xgboost_model")
         st.subheader("Final test set (tuned models, evaluated once)")
-        test_res = load_json(OUTPUTS_DIR / "test_regression_results.json")
+        test_res = load_json(REG_DIR / "test_results.json")
         if test_res:
             st.dataframe(pd.DataFrame(test_res).T.round(4), width="stretch")
             c1, c2 = st.columns(2)
             with c1:
-                show_image(OUTPUTS_DIR / "plots" / "regression_models_comparison.png")
+                show_image(REG_DIR / "test_comparison.png")
             with c2:
-                show_image(OUTPUTS_DIR / "plots" / "regression_residuals.png")
-            show_image(OUTPUTS_DIR / "plots" / "regression_(predicted_vs_actual).png")
+                show_image(REG_DIR / "predicted_vs_actual.png")
         else:
-            missing_file(OUTPUTS_DIR / "test_regression_results.json",
-                         "python src/evaluation/evaluate_regression.py")
+            missing_file(REG_DIR / "test_results.json", "python -m src.regression.evaluate")
 
     with tab_tune:
         model = st.selectbox("Model", list(REG_RESULTS), key="reg_tune_model")
-        res = load_json(OUTPUTS_DIR / REG_RESULTS[model])
+        res = load_json(REG_DIR / REG_RESULTS[model])
         if res and "tuned" in res:
             c1, c2 = st.columns(2)
             c1.write(f"**Optimization metric:** `{res.get('optimization_metric', 'N/A')}` (5-fold CV on train)")
@@ -329,30 +329,25 @@ elif page == "Regression (ADR)":
             with c2:
                 st.markdown("**Search space**")
                 st.json(res.get("search_space", {}))
-            grid = load_csv(OUTPUTS_DIR / "knn_grid_results.csv") if model == "KNN" else None
-            if grid is not None:
-                st.markdown("**All grid-search combinations (ranked by CV RMSE)**")
-                st.dataframe(grid, hide_index=True, width="stretch")
         else:
-            missing_file(OUTPUTS_DIR / REG_RESULTS[model], "python src/regression/<model script>.py")
+            missing_file(REG_DIR / REG_RESULTS[model], "python -m src.regression.<model script>")
 
     with tab_pca:
         st.subheader("Original features vs PCA (K-NN and Decision Tree)")
-        comp = load_csv(OUTPUTS_DIR / "pca_comparison_regression.csv")
+        comp = load_csv(PCA_DIR / "regression_pca_comparison.csv")
         if comp is not None:
             st.dataframe(comp.round(3), hide_index=True, width="stretch")
-        summary = load_csv(OUTPUTS_DIR / "pca_summary.csv")
+        summary = load_csv(PCA_DIR / "pca_summary.csv")
         if summary is not None:
             st.markdown("**Number of components kept** (fitted on the training set only)")
             st.dataframe(summary, hide_index=True, width="stretch")
-        show_image(OUTPUTS_DIR / "pca_scree_regression.png", "Explained variance (regression features)")
+        show_image(PCA_DIR / "cumulative_variance.png", "Cumulative explained variance (training set)")
 
     with tab_art:
         st.markdown("Pipelines are trained by the scripts below and loaded by the app.")
-        artifact_table([(f"{m} ({s})", f"{REG_ARTIFACTS[m]}_{s}.joblib")
-                        for m in REG_RESULTS for s in ["baseline", "tuned"]])
-        st.code("python src/regression/decision_tree.py\npython src/regression/xgboost_model.py\n"
-                "python src/regression/knn_regressor.py\npython src/evaluation/evaluate_regression.py")
+        artifact_table([(f"{m} (tuned)", f"{REG_ARTIFACTS[m]}_tuned.joblib") for m in REG_RESULTS])
+        st.code("python -m src.regression.decision_tree\npython -m src.regression.xgboost_model\n"
+                "python -m src.regression.knn_regressor\npython -m src.regression.evaluate")
 
 
 # ========================================================================================
@@ -404,13 +399,12 @@ elif page == "Classification (IsCanceled)":
                        "Baseline rows have no test score: only tuned models are final candidates.")
             c1, c2 = st.columns(2)
             with c1:
-                show_image(CLS_DIR / "figures" / "final_baseline_vs_tuned_f1.png")
+                show_image(CLS_DIR / "baseline_vs_tuned_f1.png")
             with c2:
-                show_image(CLS_DIR / "figures" / "final_test_confusion_matrix.png")
+                show_image(CLS_DIR / "test_confusion_matrix.png")
         else:
             missing_file(CLS_DIR / "final_comparison.csv",
-                         "python -m src.classification.tune_lr_rf\npython -m src.classification.tune_dt_hgb\n"
-                         "python -m src.classification.finalize")
+                         "python -m src.classification.tune\npython -m src.classification.finalize")
 
     with tab_tune:
         table = load_csv(CLS_DIR / "final_comparison.csv")
@@ -442,9 +436,9 @@ elif page == "Classification (IsCanceled)":
                        "explains 95% of the variance on the training set. Both are fitted inside the pipeline.")
             c1, c2 = st.columns(2)
             with c1:
-                show_image(CLS_DIR / "figures" / "representation_comparison.png")
+                show_image(CLS_DIR / "representation_comparison.png")
             with c2:
-                show_image(CLS_DIR / "figures" / "lda_scores_validation.png")
+                show_image(CLS_DIR / "lda_scores.png")
         else:
             missing_file(CLS_DIR / "representation_comparison.csv",
                          "python -m src.classification.compare_representations")
@@ -454,12 +448,6 @@ elif page == "Classification (IsCanceled)":
         if base is not None:
             st.subheader("Untuned models: training vs validation (overfitting check)")
             st.dataframe(base, hide_index=True, width="stretch")
-            model = st.selectbox("Figures for", base["model"].tolist(), format_func=pretty)
-            c1, c2 = st.columns(2)
-            with c1:
-                show_image(CLS_DIR / "figures" / f"{model}_baseline_confusion_matrix.png")
-            with c2:
-                show_image(CLS_DIR / "figures" / f"{model}_baseline_precision_recall.png")
         else:
             missing_file(CLS_DIR / "baseline_results.csv", "python -m src.classification.train")
 
@@ -467,8 +455,8 @@ elif page == "Classification (IsCanceled)":
         st.markdown("The deployed pipeline is created by `finalize` and loaded by the app.")
         artifact_table([("Deployed classifier (preprocessing + tuned model)", "classification_model.joblib"),
                         ("Preprocessing + LDA", "lda_classification_pipeline.joblib")])
-        st.code("python -m src.classification.train\npython -m src.classification.tune_lr_rf\n"
-                "python -m src.classification.tune_dt_hgb\npython -m src.classification.finalize\n"
+        st.code("python -m src.classification.train\npython -m src.classification.tune\n"
+                "python -m src.classification.finalize\n"
                 "python -m src.classification.compare_representations")
 
 
@@ -477,10 +465,109 @@ elif page == "Classification (IsCanceled)":
 # ========================================================================================
 elif page == "Clustering":
     st.title("Clustering — Customer & Booking Segments")
-    st.info("This section is ready for the Clustering team to connect their algorithms and metrics.")
-    st.markdown("""
-    **To integrate Clustering here:**
-    1. Display baseline vs optimized Silhouette Score and Davies–Bouldin Index.
-    2. Show the 2-D (PCA) cluster plot and the dendrogram.
-    3. Display cluster interpretations and summaries.
-    """)
+    summary = load_json(CLU_DIR / "best_configs.json")
+    if summary is None:
+        missing_file(CLU_DIR / "best_configs.json", "python main.py cluster")
+        st.stop()
+    best_km = summary["best"]["KMeans"]
+    st.success(f"Selected: **{summary['selected_algorithm']}** ({best_km['config']}). "
+               f"Silhouette {best_km['silhouette']}, Davies-Bouldin {best_km['davies_bouldin']}, "
+               f"Calinski-Harabasz {best_km['calinski_harabasz']}. Reason: {summary['selection_reason']}. "
+               "Results are read from `outputs/clustering/` (nothing is re-run when the app opens).")
+
+    tab_seg, tab_feat, tab_comp, tab_tune, tab_vis, tab_prof, tab_art = st.tabs(
+        ["Find a booking's segment", "Features & PCA", "Baseline vs tuned", "Hyperparameter tuning",
+         "Cluster plots", "Segment profiles", "Saved model"])
+    profiles = load_csv(CLU_DIR / "cluster_profiles.csv")
+
+    with tab_seg:
+        feats = summary["input_features"]
+        st.markdown("Enter a booking. The saved pipeline (`artifacts/`: preprocessing + PCA + K-Means) puts it in "
+                    "the nearest segment. Only these inputs are used: "
+                    + ", ".join(f"`{c}`" for c in feats["numeric"] + feats["categorical"] + feats["boolean"])
+                    + " (HasChildren = children or babies > 0).")
+        booking = booking_form("clu_form", include_adr=True)
+        if booking:
+            try:
+                from src.inference.clustering import assign_segment, describe_segments
+                r = assign_segment(booking).iloc[0]
+                seg = int(r["segment"])
+                km = profiles[profiles["algorithm"] == "KMeans"]
+                words = describe_segments(km)
+                row = km[km["cluster"] == seg].iloc[0]
+                st.metric("Segment", f"Segment {seg}: {words[seg]}")
+                c1, c2, c3, c4 = st.columns(4)
+                c1.metric("Share of all bookings", f"{row['share_pct']:.0f}%")
+                c2.metric("Typical lead time", f"{row['lead_time']:.0f} days")
+                c3.metric("Typical stay", f"{row['total_nights']:.1f} nights")
+                c4.metric("Typical price", f"{row['adr']:.0f} EUR/night")
+                st.caption(f"Cancellation rate in this segment: {row['cancel_rate']:.0%} "
+                           "(described only: cancellations were never used to build the segments).")
+            except Exception as e:
+                st.error(f"Could not load the clustering model: {e}")
+                st.code("python main.py cluster --model-only")
+
+    with tab_feat:
+        st.subheader("Features removed from the clustering inputs")
+        st.dataframe(pd.DataFrame(list(summary["dropped_features"].items()), columns=["Column", "Reason"]),
+                     hide_index=True, width="stretch")
+        st.markdown(f"**Preprocessing:** {summary['preprocessing']}")
+        pca_info = summary["pca"]
+        st.markdown(f"**PCA:** {pca_info['n_components']} components keep {pca_info['explained_variance']:.1%} "
+                    f"of the variance (target {pca_info['variance_target']:.0%}). All three algorithms use this "
+                    "same PCA data.")
+
+    with tab_comp:
+        comp = load_csv(CLU_DIR / "comparison.csv")
+        if comp is not None:
+            st.subheader("Each algorithm: baseline vs best tuned setting")
+            st.dataframe(comp, hide_index=True, width="stretch")
+            st.caption(f"All scores are on the same {summary['sample_size']:,}-booking sample. Silhouette and "
+                       "Calinski-Harabasz: higher is better; Davies-Bouldin: lower is better. DBSCAN noise is left "
+                       "out of the scores. Best = " + summary["selection_metric"] + "; valid = "
+                       + summary["validity_rule"] + ".")
+        else:
+            missing_file(CLU_DIR / "comparison.csv", "python main.py cluster")
+
+    with tab_tune:
+        algo = st.selectbox("Algorithm", ["KMeans", "Agglomerative", "DBSCAN"], key="clu_tune_algo")
+        c1, c2 = st.columns(2)
+        with c1:
+            st.markdown("**Baseline**")
+            st.code(", ".join(f"{k}={v}" for k, v in summary["baselines"][algo].items()))
+            st.markdown("**Best configuration**")
+            st.code(summary["best"][algo]["config"])
+            st.markdown("**Search space**")
+            st.json(summary["search_spaces"][algo])
+        grid = load_csv(CLU_DIR / "tuning_results.csv")
+        if grid is not None:
+            grid = grid[grid["algorithm"] == algo].sort_values("silhouette", ascending=False)
+            st.markdown(f"**All {len(grid)} configurations tried** (sorted by Silhouette; "
+                        "`valid` = passes the validity rule)")
+            st.dataframe(grid, hide_index=True, width="stretch")
+
+    with tab_vis:
+        show_image(CLU_DIR / "pca_2d_clusters.png",
+                   "Tuned clusters on the first two principal components (10,000-booking sample)")
+        show_image(CLU_DIR / "agglomerative_dendrogram.png",
+                   "Dendrogram of the tuned agglomerative clustering (10,000-booking sample)")
+
+    with tab_prof:
+        if profiles is not None:
+            algo = st.selectbox("Algorithm", ["KMeans", "Agglomerative", "DBSCAN"], key="clu_prof_algo")
+            from src.inference.clustering import describe_segments
+            show = profiles[profiles["algorithm"] == algo].drop(columns="algorithm").copy()
+            show.insert(1, "description", show["cluster"].map(describe_segments(show)))
+            st.dataframe(show, hide_index=True, width="stretch")
+            st.caption("special_requests, parking, top_market_segment, non_refund and cancel_rate describe the "
+                       "clusters only; they were not used to build them or to choose their settings.")
+        else:
+            missing_file(CLU_DIR / "cluster_profiles.csv", "python main.py cluster")
+
+    with tab_art:
+        st.markdown("Result files in `outputs/clustering/` are in git, so the app shows them without "
+                    "re-running anything. The model file is not in git: recreate it in a few seconds from the "
+                    "saved best settings (no tuning), or re-run the whole task (about 3-4 minutes).")
+        artifact_table([("Segment model (preprocessing + PCA + tuned K-Means)", "clustering_model.joblib")])
+        st.code("python main.py cluster --model-only    # model only, from the saved best settings\n"
+                "python main.py cluster                  # the whole clustering task")

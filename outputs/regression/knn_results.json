@@ -1,0 +1,59 @@
+{
+  "model": "KNeighborsRegressor",
+  "search_space": {
+    "model__n_neighbors": [
+      3,
+      5,
+      7,
+      11,
+      15,
+      21,
+      31,
+      51
+    ],
+    "model__weights": [
+      "uniform",
+      "distance"
+    ],
+    "model__p": [
+      1,
+      2
+    ]
+  },
+  "optimization_metric": "RMSE (5-fold CV on train)",
+  "baseline": {
+    "cv": {
+      "MAE": 14.1960549991884,
+      "MSE": 502.2699617275366,
+      "RMSE": 22.40976467312602,
+      "R2": 0.7070016953630809
+    },
+    "val": {
+      "MAE": 13.815346236018598,
+      "MSE": 482.16231507703907,
+      "RMSE": 21.95819471352413,
+      "R2": 0.7146449833028199
+    },
+    "train_time_sec": 6.18
+  },
+  "tuned": {
+    "best_params": {
+      "model__n_neighbors": 11,
+      "model__p": 1,
+      "model__weights": "distance"
+    },
+    "cv": {
+      "MAE": 13.025299064527838,
+      "MSE": 446.01915467739855,
+      "RMSE": 21.118411284032756,
+      "R2": 0.7398039267193133
+    },
+    "val": {
+      "MAE": 12.50601751989776,
+      "MSE": 423.37775266297683,
+      "RMSE": 20.576145233327278,
+      "R2": 0.7494350721684769
+    },
+    "tuning_time_sec": 86.62
+  }
+}
