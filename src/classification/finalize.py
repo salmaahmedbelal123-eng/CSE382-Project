@@ -24,7 +24,7 @@ METRICS = ["accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc"]
 
 
 def build_model(name, params):
-    """Rebuild a tuned model from its best settings (same fixed settings as in tune.py)."""
+   
     if name == "logistic_regression":
         return LogisticRegression(max_iter=2000, random_state=SEED, **params)
     if name == "decision_tree":
@@ -69,12 +69,12 @@ def main():
     tuned = pd.read_csv(OUT_DIR / "tuning_results.csv")
     results = pd.concat([baseline, tuned], ignore_index=True)
 
-    # 1. choose on the validation set
+  
     best = tuned.sort_values(["f1", "roc_auc"], ascending=False).iloc[0]
     selected = best["model"]
     print(f"Selected by validation F1: {selected} (val F1 {best['f1']})")
 
-    # 2. refit every tuned model on train and score it once on the test set
+   
     X_train, y_train = load_split("train")
     X_test, y_test = load_split("test")
     rows = []
@@ -83,7 +83,7 @@ def main():
                "cv_f1": r.get("cv_f1"), **{f"val_{m}": r[m] for m in METRICS},
                "best_params": r.get("best_params", "default")}
         if r["version"] == "tuned":
-            params = ast.literal_eval(r["best_params"])   # the settings were saved as text
+            params = ast.literal_eval(r["best_params"])   
             pipe = build_pipeline(build_model(r["model"], params), X_train).fit(X_train, y_train)
             test = evaluate(pipe, X_test, y_test)
             row.update({f"test_{m}": test[m] for m in METRICS + ["tn", "fp", "fn", "tp"]})
@@ -96,7 +96,7 @@ def main():
     table = table.sort_values(["order", "version"]).drop(columns="order")
     table.to_csv(OUT_DIR / "final_comparison.csv", index=False)
 
-    # 3. save the chosen pipeline (used by the app) and a short description of it
+   
     ARTIFACT.parent.mkdir(exist_ok=True)
     joblib.dump(final_pipe, ARTIFACT)
     info = {
