@@ -1,3 +1,0 @@
-task,n_features_before_encoding,n_features_after_encoding,k_90pct,k_95pct,kaiser
-regression,30,77,23,33,6
-classification,31,78,22,33,6
