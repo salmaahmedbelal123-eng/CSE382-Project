@@ -1,11 +1,11 @@
-# All the classification metrics we report (class 1 = canceled)
+
 from sklearn.metrics import (accuracy_score, average_precision_score, confusion_matrix, f1_score,
                              precision_score, recall_score, roc_auc_score)
 
 
 def evaluate(pipeline, X, y):
     pred = pipeline.predict(X)
-    proba = pipeline.predict_proba(X)[:, 1]          # probability of "canceled"
+    proba = pipeline.predict_proba(X)[:, 1]         
     tn, fp, fn, tp = confusion_matrix(y, pred).ravel()
     return {
         "accuracy": round(accuracy_score(y, pred), 4),
