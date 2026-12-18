@@ -1,16 +1,4 @@
-"""Choose the deployed classification model, test it once and save it.
 
-Run from the project root, after train.py and tune.py:
-    python -m src.classification.finalize
-
-Selection rule (decided before opening the test set): the tuned model with the highest
-VALIDATION F1 (if equal, the higher validation ROC-AUC).
-We use F1 because only about 30% of bookings are canceled, so accuracy alone is misleading
-(always guessing "not canceled" already gives about 70%).
-
-The four tuned models are all scored on the test set for the report, but the test scores
-are not used to choose.
-"""
 import ast
 import json
 
