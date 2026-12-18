@@ -79,3 +79,14 @@ def main():
         start = time.time()
         labels, _ = fit_predict(name, BASELINES[name], X_pca, sample_idx)
         baseline_rows[name] = {"seconds": time.time() - start, **evaluate(X_sample, labels)}
+    print("Tuning (Agglomerative is the slowest part)...")
+    rows = []
+    for name, params in all_settings():
+        start = time.time()
+        labels, _ = fit_predict(name, params, X_pca, sample_idx)
+        rows.append({"algorithm": name, "params": params_text(params), "time_s": round(time.time() - start, 2),
+                     **evaluate(X_sample, labels), "settings": params})
+    tuning = pd.DataFrame(rows)
+    tuning.drop(columns="settings").to_csv(OUT_DIR / "tuning_results.csv", index=False)
+
+    best = {name: pick_best(tuning[tuning["algorithm"] == name])["settings"] for name in ALGORITHMS}
