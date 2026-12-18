@@ -29,6 +29,12 @@ BASELINES = {
     "DBSCAN": {"eps": 0.5, "min_samples": 5},
 }
 
+K_VALUES = list(range(2, 11))
+KMEANS_INITS = ["k-means++", "random"]
+KMEANS_N_INITS = [10, 20]
+LINKAGES = ["ward", "complete", "average"]
+DBSCAN_EPS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5]
+DBSCAN_MIN_SAMPLES = [5, 10, 20, 50]
 
 
 def params_text(params):
