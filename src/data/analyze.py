@@ -22,6 +22,11 @@ SKEW_COLS = ["LeadTime", "ADR", "StaysInWeekendNights", "StaysInWeekNights", "Ad
              "DaysInWaitingList", "RequiredCarParkingSpaces", "TotalOfSpecialRequests"]
 
 
+# six of these columns are also plotted
+PLOT_COLS = ["LeadTime", "ADR", "StaysInWeekNights", "PreviousCancellations", "BookingChanges",
+             "DaysInWaitingList"]
+
+
 def variable_overview(raw):
     """Type, number of different values, missing values and range of every column."""
     raw = raw.copy()
@@ -71,6 +76,19 @@ def plot_targets(train):
 
     fig.tight_layout()
     fig.savefig(OUT_DIR / "targets.png", dpi=150)
+    plt.close(fig)
+
+
+def plot_skewed_columns(train):
+    """Box plot of each column in PLOT_COLS. Points outside the whiskers are outliers (1.5 x IQR)."""
+    fig, axes = plt.subplots(2, 3, figsize=(13, 6))
+    for ax, col in zip(axes.flatten(), PLOT_COLS):
+        ax.boxplot(train[col], vert=False, whis=1.5)
+        ax.set_title(f"{col} (skew = {train[col].skew():.2f})")
+        ax.set_yticks([])
+    fig.suptitle("Skewed number columns and outliers (train)")
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "skew_outliers.png", dpi=150)
     plt.close(fig)
 
 
@@ -124,5 +142,6 @@ def run(make_figures=False):
         pd.DataFrame(steps, columns=["step", "rows_left"]).to_csv(OUT_DIR / "cleaning_steps.csv", index=False)
         skew_and_outliers(train).to_csv(OUT_DIR / "skew_outliers.csv", index=False)
         plot_targets(train)
+        plot_skewed_columns(train)
         plot_leakage_check(train)
         print("\nSaved the EDA figures and tables in", OUT_DIR)
