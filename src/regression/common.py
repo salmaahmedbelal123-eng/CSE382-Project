@@ -56,3 +56,4 @@ def make_pipeline(X_train, model, n_components=None):
         steps.append(("pca", make_pca(n_components)))
     steps.append(("model", model))
     return Pipeline(steps)
+
