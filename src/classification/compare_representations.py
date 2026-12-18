@@ -1,28 +1,9 @@
-"""Original features vs PCA vs LDA for the classification task (IsCanceled).
 
-Run from the project root:
-    python -m src.classification.compare_representations
-
-Controlled experiment: same data (train/val), same leakage-free columns, same preprocessing,
-same 3-fold CV on train, same metrics, same default model settings. ONLY the feature
-representation changes:
-    original : preprocessing -> model
-    pca      : preprocessing -> PCA (k = smallest k reaching 95% variance on TRAIN) -> model
-    lda      : preprocessing -> LDA (1 component, the max for 2 classes) -> model
-PCA and LDA are fitted inside the pipeline, on training folds only. The test set is not used.
-
-Outputs:
-    outputs/classification/representation_comparison.csv
-    outputs/classification/lda_top_weights.csv
-    outputs/classification/figures/representation_comparison.png
-    outputs/classification/figures/lda_scores_validation.png
-    artifacts/lda_classification_pipeline.joblib   (preprocessing + fitted LDA, reusable)
-"""
 import time
 
 import joblib
 import matplotlib
-matplotlib.use("Agg")                    # save figures to files without opening windows
+matplotlib.use("Agg")                   
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -42,24 +23,24 @@ OUT_DIR = ROOT / "outputs" / "classification"
 FIG_DIR = OUT_DIR / "figures"
 ARTIFACTS_DIR = ROOT / "artifacts"
 
-# Default settings for every model: only the representation changes between runs.
+
 MODELS = {
     "logistic_regression": lambda: LogisticRegression(max_iter=1000, random_state=SEED),
     "hist_gradient_boosting": lambda: HistGradientBoostingClassifier(random_state=SEED),
 }
 REPRESENTATIONS = ["original", "pca", "lda"]
-COLORS = {"original": "#257de0", "pca": "#f47230", "lda": "#00b894"}   # fixed order, colorblind-safe
+COLORS = {"original": "#257de0", "pca": "#f47230", "lda": "#00b894"}   
 
 
 def choose_pca_k(X_train):
-    """Fit the preprocessing on TRAIN only and pick the smallest k reaching 95% variance."""
+   
     Z = build_preprocessor(X_train).fit_transform(X_train)
     table = explained_variance_table(Z)
     return choose_n_components(table, PCA_THRESHOLD), Z.shape[1]
 
 
 def make_pipeline(model, X_train, representation, k):
-    """preprocessing -> (optional PCA or LDA) -> model, all inside ONE Pipeline."""
+   
     steps = [("prep", build_preprocessor(X_train))]
     if representation == "pca":
         steps.append(("reduce", make_pca(k)))
@@ -70,7 +51,7 @@ def make_pipeline(model, X_train, representation, k):
 
 
 def plot_comparison(results):
-    """Validation F1 and ROC-AUC per model, one bar per representation."""
+   
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     models = list(MODELS)
     x = np.arange(len(models))
@@ -96,7 +77,7 @@ def plot_comparison(results):
 
 
 def plot_lda_scores(lda_pipe, X_val, y_val):
-    """How well the single LDA feature separates the two classes on the validation set."""
+
     scores = lda_pipe.transform(X_val)[:, 0]
     fig, ax = plt.subplots(figsize=(7, 4))
     bins = np.linspace(scores.min(), scores.max(), 50)
@@ -129,7 +110,7 @@ def main():
             pipe = make_pipeline(make_model(), X_train, rep, k)
             start = time.time()
             cv_res = cross_validate(pipe, X_train, y_train, cv=cv, scoring=["f1", "roc_auc", "accuracy"])
-            pipe.fit(X_train, y_train)                    # final fit on the whole training set
+            pipe.fit(X_train, y_train)                    
             seconds = round(time.time() - start, 1)
             val = evaluate(pipe, X_val, y_val)
             rows.append({
@@ -149,7 +130,7 @@ def main():
     results.to_csv(OUT_DIR / "representation_comparison.csv", index=False)
     plot_comparison(results)
 
-    # Save the fitted preprocessing + LDA (the reusable dimensionality-reduction artifact).
+   
     lda_pipe = Pipeline([("prep", build_preprocessor(X_train)), ("lda", make_lda())])
     lda_pipe.fit(X_train, y_train)
     joblib.dump(lda_pipe, ARTIFACTS_DIR / "lda_classification_pipeline.joblib")
