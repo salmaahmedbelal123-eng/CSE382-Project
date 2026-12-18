@@ -1,41 +1,57 @@
 # Leakage Audit
 
 ## Prediction points
-- **Classification (IsCanceled):** at the moment the booking is created (before check-in, cancellation or any
-  later change). Details: `docs/classification_milestone1.md`.
-- **Regression (ADR):** at the moment the booking is created, the same point as classification (recorded in the regression results files as `"prediction_point": "booking time"`).
-- **Clustering:** _to be decided by the clustering owner._ Rule from the specification: clusters must be found
-  from booking attributes only, without an outcome, and their parameters must not be chosen with the target labels.
+- **Classification (IsCanceled):** the moment the booking is made (before check-in, cancellation or any later change).
+  A column can only be an input if its value is already known at that moment.
+- **Regression (ADR):** the same point, the moment the booking is made.
+- **Clustering:** also booking time. The clusters are built only from what is known when the booking is made.
+  No outcome is used to build the clusters or to choose their settings. `IsCanceled` and a few other columns
+  are only used afterwards, to describe the clusters (see `DROP_REASONS` in `src/clustering/features.py`).
 
 ## Features dropped and why
 
-Evidence: `notebooks/01_eda_and_cleaning.ipynb`, sections 6, 9 and 10, and `outputs/figures/cancel_leakage_check.png`.
+Evidence: `outputs/eda/leakage_check.png` (cancel rate by parking spaces and by room change, train set).
 
 | Feature | Regression | Classification | Clustering | Reason |
 |---------|-----------|----------------|-----------|--------|
-| IsCanceled | drop | target | _to decide_ | the final outcome of the booking, known only after the price is set |
-| ReservationStatus | drop | drop | _to decide_ | the outcome written in words (Canceled / No-Show = 100% canceled, Check-Out = 0%) |
-| ReservationStatusDate | drop | drop | _to decide_ | the date the final status was set |
-| AssignedRoomType | drop | drop | _to decide_ | decided at check-in, after the price; canceled bookings never reach check-in |
-| RequiredCarParkingSpaces | drop | drop | _to decide_ | recorded for guests who arrive (0% canceled with parking) |
-| TotalOfSpecialRequests | drop | drop | _to decide_ | stored as the final count, which grows until arrival |
-| BookingChanges | drop | drop | _to decide_ | counts changes until check-in or cancellation |
-| DaysInWaitingList | drop | drop | _to decide_ | days waited before confirmation: not yet known when the booking is made |
-| Country | _to decide_ | kept, flagged | _to decide_ | 22 of 24 rows with no country were canceled (92%): it may be completed at check-in |
+| IsCanceled | drop | target | not used, describes clusters afterwards | the final outcome of the booking |
+| ReservationStatus | drop | drop | drop | the outcome written in words (Canceled / No-Show = 100% canceled, Check-Out = 0%) |
+| ReservationStatusDate | drop | drop | drop | the date the final status was set |
+| AssignedRoomType | drop | drop | drop | decided at check-in; canceled bookings never reach check-in |
+| RequiredCarParkingSpaces | drop | drop | not an input, describes clusters afterwards | recorded for guests who arrive (0% canceled with parking) |
+| TotalOfSpecialRequests | drop | drop | not an input, describes clusters afterwards | stored as the final count, which grows until arrival |
+| BookingChanges | drop | drop | drop | counts changes until check-in or cancellation |
+| DaysInWaitingList | drop | drop | drop | days waited before confirmation, not known yet when the booking is made |
+| Country | kept | kept, flagged | not used (flagged, about 170 values) | 22 of 24 rows with no country were canceled (92%), so it may be completed at check-in |
 
-All other columns are kept for classification (list in `docs/classification_milestone1.md`).
-Both supervised tasks use the same timing rule: every column not known when the booking is made is dropped.
-The lists live in ONE place, `src/preprocessing/feature_matrix.py` (`REGRESSION_DROP_COLS`, `CLASSIFICATION_DROP_COLS`),
-and every script (models, PCA, LDA, app) imports them from there.
+**Kept for classification (known at booking time):** LeadTime, ArrivalDateYear / Month / WeekNumber / DayOfMonth,
+StaysInWeekendNights, StaysInWeekNights, Adults, Children, Babies, Meal, Country, MarketSegment,
+DistributionChannel, IsRepeatedGuest, PreviousCancellations, PreviousBookingsNotCanceled,
+ReservedRoomType, DepositType, Agent, CustomerType, ADR, has_company.
+Regression uses the same list without ADR (it is the target).
+
+**Borderline, kept on purpose:**
+- ADR (as an input for classification): stored as the final average daily rate, but it comes from the rate plan chosen at booking.
+- DepositType: known at booking. "Non Refund" is strongly linked to cancellation in this data. That is a real pattern, not leakage.
+
+Both supervised tasks use the same timing rule. The drop lists are in `src/preprocessing/feature_matrix.py`
+(`REGRESSION_DROP_COLS`, `CLASSIFICATION_DROP_COLS`) and every script imports them from there.
 
 ## Separation of steps
-- **Cleaning** (`src/preprocessing/clean.py`) runs before the split. It uses fixed rules only (duplicates,
+- **Cleaning** (`src/preprocessing/clean.py`) runs before the split. It only uses fixed rules (duplicates,
   0 guests, 0 nights, ADR > 1,000, Babies > 2) and learns nothing from the data.
 - **Duplicates** are removed before the split, so copies of one booking cannot be in both train and test.
-- **Split** (`src/data/split.py`): stratified 70/15/15, seed 42. The test set is not used until the final evaluation.
-- **Preprocessing** (`src/classification/features.py`): Agent → `NoAgent` category, missing-value filling,
-  scaling and one-hot encoding are all inside one scikit-learn Pipeline, fitted on the training rows only and
-  then applied unchanged to validation, test and new bookings.
-- **Target EDA** uses the training split only.
-- **Tuning**: cross-validation inside the training set (Decision Tree `max_depth`: 5-fold CV on train).
-- **PCA / LDA**: _to be added by the PCA/LDA owner_ (must be fitted inside the pipeline on training data).
+- **Split** (`src/data/split.py`): stratified 70/15/15, seed 42. The test set is only used in the final evaluation.
+- **Preprocessing**: filling missing values, scaling and one-hot encoding are all inside one scikit-learn Pipeline,
+  fitted on the training rows only and then applied unchanged to validation, test and new bookings.
+- **EDA** about the targets uses the training split only.
+- **Tuning**: cross-validation inside the training set only (5-fold for regression, 3-fold stratified for
+  classification). The validation set is used to choose the final model, the test set is opened once at the end.
+- **PCA / LDA**: both are steps inside the Pipeline (preprocessing -> PCA or LDA -> model), so they are only fitted
+  on training data. The number of PCA components is chosen on the training set.
+- **Clustering** (`src/clustering/`): unsupervised, so all 53,040 cleaned bookings are used (no target, no split).
+  Inputs: LeadTime, StaysInWeekendNights, StaysInWeekNights, Adults, ADR, Meal, DistributionChannel, ReservedRoomType,
+  HasChildren, IsRepeatedGuest, has_company. An `assert` checks that none of them is in `OUTCOME_COLS` or
+  `NOT_KNOWN_AT_BOOKING`. Settings are chosen with Silhouette (tie-break Davies-Bouldin) among valid results only.
+  `IsCanceled`, `MarketSegment`, `DepositType`, `TotalOfSpecialRequests` and `RequiredCarParkingSpaces` are only
+  used to describe the clusters.

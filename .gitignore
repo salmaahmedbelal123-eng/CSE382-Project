@@ -4,29 +4,20 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
-.pytest_cache/
 .idea/
 .vscode/
 
-# Data (download with the command in README)
+# raw data is downloaded (link in config.yaml), the splits are made by src/data/split.py
 data/raw/*
 data/processed/*
-!data/processed/.gitkeep
 !data/processed/train*.csv
 !data/processed/val*.csv
 
-# Trained models / fitted pipelines (spec: exclude from ZIP; keep locally)
+# trained models are not submitted, they are created by the scripts
 artifacts/*
-!artifacts/.gitkeep
 *.joblib
-*.pkl
-*.pt
-*.h5
 
-# Zips and OS junk
+# zips and OS files
 *.zip
 .DS_Store
 Thumbs.db
-
-__pycache__/
-.venv/
