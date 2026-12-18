@@ -1,0 +1,92 @@
+{
+  "model": "XGBRegressor",
+  "search_space": {
+    "model__n_estimators": [
+      200,
+      400,
+      600,
+      800
+    ],
+    "model__learning_rate": [
+      0.03,
+      0.05,
+      0.1,
+      0.15
+    ],
+    "model__max_depth": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "model__min_child_weight": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "model__subsample": [
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "model__colsample_bytree": [
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "model__reg_alpha": [
+      0.0,
+      0.1,
+      1.0
+    ],
+    "model__reg_lambda": [
+      1.0,
+      2.0,
+      5.0
+    ]
+  },
+  "optimization_metric": "RMSE (5-fold CV on train)",
+  "baseline": {
+    "cv": {
+      "MAE": 10.19982682945507,
+      "MSE": 279.71396209405367,
+      "RMSE": 16.724241673444872,
+      "R2": 0.836828311475984
+    },
+    "val": {
+      "MAE": 10.010175619223496,
+      "MSE": 266.37578449771985,
+      "RMSE": 16.321022777317598,
+      "R2": 0.8423525355337521
+    },
+    "train_time_sec": 3.99
+  },
+  "tuned": {
+    "best_params": {
+      "model__subsample": 0.9,
+      "model__reg_lambda": 1.0,
+      "model__reg_alpha": 0.0,
+      "model__n_estimators": 600,
+      "model__min_child_weight": 1,
+      "model__max_depth": 8,
+      "model__learning_rate": 0.05,
+      "model__colsample_bytree": 0.9
+    },
+    "cv": {
+      "MAE": 9.033475915625491,
+      "MSE": 245.1673514745965,
+      "RMSE": 15.657451705655813,
+      "R2": 0.8569457718687288
+    },
+    "val": {
+      "MAE": 8.791946429811007,
+      "MSE": 229.8598917872828,
+      "RMSE": 15.16113095343757,
+      "R2": 0.8639635010701905
+    },
+    "tuning_time_sec": 112.08
+  }
+}

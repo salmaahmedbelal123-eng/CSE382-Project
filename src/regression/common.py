@@ -12,6 +12,8 @@ from src.preprocessing.feature_matrix import (REGRESSION_DROP_COLS, TARGET_ADR,
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 ARTIFACTS_DIR = ROOT_DIR / "artifacts"
+OUT_DIR = ROOT_DIR / "outputs" / "regression"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 SEED = 42
 
 SCORING = {
@@ -30,6 +32,14 @@ def load_regression_data():
     X_val = val_df.drop(columns=REGRESSION_DROP_COLS)
     assert TARGET_ADR not in X_train.columns, "target ADR must never be an input"
     return X_train, train_df[TARGET_ADR], X_val, val_df[TARGET_ADR]
+
+
+def load_regression_test():
+    data_dir = ROOT_DIR / "data" / "processed"
+    test_df = pd.read_csv(data_dir / "test.csv")
+    X_test = test_df.drop(columns=REGRESSION_DROP_COLS)
+    assert TARGET_ADR not in X_test.columns, "target ADR must never be an input"
+    return X_test, test_df[TARGET_ADR]
 
 
 def eval_metrics(y_true, y_pred):
@@ -55,8 +65,8 @@ def best_cv_scores(search):
 
 
 def save_results(filename, data):
-    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
-    with open(ARTIFACTS_DIR / filename, "w", encoding="utf-8") as f:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    with open(OUT_DIR / filename, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
 

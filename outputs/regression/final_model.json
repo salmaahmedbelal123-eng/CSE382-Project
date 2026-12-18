@@ -1,0 +1,42 @@
+{
+  "task": "regression",
+  "target": "ADR",
+  "prediction_point": "booking time",
+  "selected_model": "XGBoost",
+  "selection_rule": "tuned model with the lowest validation RMSE",
+  "artifact": "artifacts/xgb_regressor_tuned.joblib",
+  "validation_rmse": {
+    "Decision Tree": 19.216992321090245,
+    "XGBoost": 15.16113095343757
+  },
+  "test": {
+    "MAE": 8.900489811771717,
+    "MSE": 225.999741794706,
+    "RMSE": 15.033287790590121,
+    "R2": 0.8695729343808807
+  },
+  "input_columns": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateMonth",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ReservedRoomType",
+    "DepositType",
+    "Agent",
+    "CustomerType",
+    "has_company"
+  ]
+}

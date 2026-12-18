@@ -11,7 +11,7 @@ from src.regression.common import ARTIFACTS_DIR, OUT_DIR, eval_metrics, load_reg
 MODELS = {
     "Decision Tree": ("decision_tree_results.json", "dt_regressor_tuned.joblib"),
     "XGBoost": ("xgboost_results.json", "xgb_regressor_tuned.joblib"),
-    "KNN": ("knn_results.json", "knn_regressor_tuned.joblib"),
+    #"KNN": ("knn_results.json", "knn_regressor_tuned.joblib"),
 }
 
 
