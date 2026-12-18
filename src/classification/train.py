@@ -1,11 +1,4 @@
-"""Train the four classification models with default settings (baselines).
 
-Run from the project root:
-    python -m src.classification.train
-
-Each model is scored on the training set (to see overfitting) and on the validation set.
-Output: outputs/classification/baseline_results.csv
-"""
 import time
 
 import pandas as pd
