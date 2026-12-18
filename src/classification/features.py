@@ -1,8 +1,4 @@
-"""Load the data and build the preprocessing for the classification task (IsCanceled).
 
-Prediction point: the moment the booking is made, so the columns that are only known
-later are dropped (the list is in src/preprocessing/feature_matrix.py).
-"""
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
