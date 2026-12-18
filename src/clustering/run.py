@@ -50,6 +50,19 @@ def fit_predict(algorithm, params, X_pca, sample_idx):
         return AgglomerativeClustering(**params, metric="euclidean").fit_predict(X_sample), None
     return DBSCAN(**params).fit_predict(X_sample), None
 
+def all_settings():
+    settings = []
+    for k in K_VALUES:
+        for init in KMEANS_INITS:
+            for n_init in KMEANS_N_INITS:
+                settings.append(("KMeans", {"n_clusters": k, "init": init, "n_init": n_init}))
+    for k in K_VALUES:
+        for link in LINKAGES:
+            settings.append(("Agglomerative", {"n_clusters": k, "linkage": link}))
+    for eps in DBSCAN_EPS:
+        for min_samples in DBSCAN_MIN_SAMPLES:
+            settings.append(("DBSCAN", {"eps": eps, "min_samples": min_samples}))
+    return settings
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
