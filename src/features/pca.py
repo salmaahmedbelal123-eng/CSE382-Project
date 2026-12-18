@@ -1,9 +1,4 @@
-"""PCA helpers for the CSE382 hotel project.
 
-Rule: PCA is only ever FITTED on training data. These helpers are for
-analysing the variance and choosing the number of components (k).
-The PCA used inside models is created with make_pca() and placed in a Pipeline.
-"""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -11,11 +6,11 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 
-SEED = 42  # fixed random seed so results are reproducible
+SEED = 42  
 
 
 def explained_variance_table(X_train, seed=SEED):
-    """Fit PCA keeping ALL components and return a table of how much variance each one explains."""
+   
     pca = PCA(n_components=None, random_state=seed)
     pca.fit(X_train)
     ratio = pca.explained_variance_ratio_
@@ -28,18 +23,18 @@ def explained_variance_table(X_train, seed=SEED):
 
 
 def choose_n_components(table, threshold=0.95):
-    """Smallest number of components whose cumulative variance reaches the threshold."""
+   
     reached = table["cumulative_variance"] >= threshold
     return int(reached.idxmax() + 1)
 
 
 def kaiser_count(table):
-    """Number of components with eigenvalue > 1 (only meaningful on standardized data)."""
+   
     return int((table["eigenvalue"] > 1).sum())
 
 
 def plot_scree(table, k, threshold, path):
-    """Save a scree plot (left) and a cumulative-variance plot (right)."""
+  
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
 
     axes[0].plot(table["component"], table["explained_variance_ratio"], marker="o", markersize=3)
@@ -59,7 +54,7 @@ def plot_scree(table, k, threshold, path):
 
 
 def top_loadings(pca, feature_names, n_components=3, top_k=8):
-    """For the first components, list the features with the largest weights (|loading|)."""
+  
     rows = []
     for i in range(min(n_components, pca.components_.shape[0])):
         weights = pd.Series(pca.components_[i], index=feature_names)
@@ -70,5 +65,5 @@ def top_loadings(pca, feature_names, n_components=3, top_k=8):
 
 
 def make_pca(n_components, seed=SEED):
-    """The PCA step teammates put inside their Pipeline (unfitted)."""
+
     return PCA(n_components=n_components, random_state=seed)
