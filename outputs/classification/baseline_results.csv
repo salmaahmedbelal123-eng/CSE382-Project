@@ -1,5 +1,5 @@
-model,version,accuracy,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp,train_accuracy,train_f1,train_seconds,tree_depth,tree_leaves
-logistic_regression,baseline,0.7205,0.5642,0.3275,0.4144,0.7766,0.5617,4946,608,1616,787,0.7322,0.4384,0.7,,
-decision_tree,baseline,0.7357,0.5614,0.571,0.5661,0.6919,0.453,4482,1072,1031,1372,0.9953,0.9921,0.8,53.0,6963.0
-random_forest,baseline,0.7714,0.6513,0.5231,0.5802,0.8425,0.6959,4881,673,1146,1257,0.9953,0.9922,1.5,,
-hist_gradient_boosting,baseline,0.7737,0.6678,0.4985,0.5709,0.8449,0.6949,4958,596,1205,1198,0.8005,0.6231,1.1,,
+model,version,accuracy,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp,train_accuracy,train_f1,train_seconds,tree_depth
+logistic_regression,baseline,0.7205,0.5642,0.3275,0.4144,0.7766,0.5617,4946,608,1616,787,0.7322,0.4384,0.7,
+decision_tree,baseline,0.7357,0.5614,0.571,0.5661,0.6919,0.453,4482,1072,1031,1372,0.9953,0.9921,0.8,53.0
+random_forest,baseline,0.7714,0.6513,0.5231,0.5802,0.8425,0.6959,4881,673,1146,1257,0.9953,0.9922,1.5,
+hist_gradient_boosting,baseline,0.7737,0.6678,0.4985,0.5709,0.8449,0.6949,4958,596,1205,1198,0.8005,0.6231,1.1,

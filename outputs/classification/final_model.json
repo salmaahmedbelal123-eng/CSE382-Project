@@ -58,5 +58,5 @@
     "ADR",
     "has_company"
   ],
-  "artifact": "artifacts\\classification_model.joblib"
+  "artifact": "artifacts/classification_model.joblib"
 }
