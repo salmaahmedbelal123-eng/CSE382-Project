@@ -90,3 +90,5 @@ def main():
     tuning.drop(columns="settings").to_csv(OUT_DIR / "tuning_results.csv", index=False)
 
     best = {name: pick_best(tuning[tuning["algorithm"] == name])["settings"] for name in ALGORITHMS}
+    for name in ALGORITHMS:
+        print(f"  best {name}: {params_text(best[name])}")
