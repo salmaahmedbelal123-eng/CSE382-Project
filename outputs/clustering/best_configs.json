@@ -1,0 +1,162 @@
+{
+  "rows": 53040,
+  "sample_size": 10000,
+  "input_features": {
+    "numeric": [
+      "LeadTime",
+      "StaysInWeekendNights",
+      "StaysInWeekNights",
+      "Adults",
+      "ADR"
+    ],
+    "categorical": [
+      "Meal",
+      "DistributionChannel",
+      "ReservedRoomType"
+    ],
+    "boolean": [
+      "HasChildren",
+      "IsRepeatedGuest",
+      "has_company"
+    ]
+  },
+  "dropped_features": {
+    "IsCanceled": "final outcome (direct leakage); only used to describe the clusters afterwards",
+    "ReservationStatus": "final outcome (direct leakage)",
+    "ReservationStatusDate": "date of the final outcome (direct leakage)",
+    "AssignedRoomType": "decided at check-in, after the booking",
+    "BookingChanges": "counted until check-in or cancellation (future information)",
+    "DaysInWaitingList": "only known after the booking is confirmed",
+    "RequiredCarParkingSpaces": "final count, mostly recorded for guests who arrive; describe only",
+    "TotalOfSpecialRequests": "final count, grows until arrival; describe only",
+    "Country": "flagged in the leakage audit (may be filled in at check-in), about 170 values",
+    "Agent": "an ID with about 300 values, not a booking characteristic",
+    "ArrivalDateYear": "calendar position, not a type of customer",
+    "ArrivalDateMonth": "calendar position, not a type of customer",
+    "ArrivalDateWeekNumber": "calendar position, not a type of customer",
+    "ArrivalDateDayOfMonth": "calendar position, not a type of customer",
+    "MarketSegment": "business label linked to cancellation; describe only",
+    "CustomerType": "business label linked to cancellation; describe only",
+    "DepositType": "business label linked to cancellation (Non Refund ~99% canceled); describe only",
+    "PreviousCancellations": "rare (< 3% non-zero), creates tiny outlier clusters",
+    "PreviousBookingsNotCanceled": "rare (< 3% non-zero), creates tiny outlier clusters",
+    "Children": "replaced by HasChildren (as a scaled count it dominates the distances)",
+    "Babies": "replaced by HasChildren (0.7% non-zero)"
+  },
+  "preprocessing": "numeric: median + StandardScaler | categorical: most frequent + OneHotEncoder (min_frequency=1%) | boolean: most frequent, not scaled",
+  "pca": {
+    "variance_target": 0.9,
+    "n_components": 7,
+    "explained_variance": 0.9103
+  },
+  "selection_metric": "highest Silhouette (tie: lowest Davies-Bouldin) among valid results",
+  "validity_rule": "at least 2 clusters, every cluster >= 5% of the clustered bookings, noise <= 20%",
+  "search_spaces": {
+    "KMeans": {
+      "n_clusters": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "init": [
+        "k-means++",
+        "random"
+      ],
+      "n_init": [
+        10,
+        20
+      ]
+    },
+    "Agglomerative": {
+      "n_clusters": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "linkage": [
+        "ward",
+        "complete",
+        "average"
+      ]
+    },
+    "DBSCAN": {
+      "eps": [
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        2.0,
+        2.5
+      ],
+      "min_samples": [
+        5,
+        10,
+        20,
+        50
+      ]
+    }
+  },
+  "baselines": {
+    "KMeans": {
+      "n_clusters": 8,
+      "init": "k-means++",
+      "n_init": 10
+    },
+    "Agglomerative": {
+      "n_clusters": 5,
+      "linkage": "ward"
+    },
+    "DBSCAN": {
+      "eps": 0.5,
+      "min_samples": 5
+    }
+  },
+  "best": {
+    "KMeans": {
+      "params": {
+        "n_clusters": 5,
+        "init": "k-means++",
+        "n_init": 10
+      },
+      "config": "n_clusters=5, init=k-means++, n_init=10",
+      "silhouette": 0.1968,
+      "davies_bouldin": 1.5403,
+      "calinski_harabasz": 1851.7
+    },
+    "Agglomerative": {
+      "params": {
+        "n_clusters": 2,
+        "linkage": "ward"
+      },
+      "config": "n_clusters=2, linkage=ward",
+      "silhouette": 0.1846,
+      "davies_bouldin": 1.6582,
+      "calinski_harabasz": 1671.9
+    },
+    "DBSCAN": {
+      "params": {
+        "eps": 1.25,
+        "min_samples": 50
+      },
+      "config": "eps=1.25, min_samples=50",
+      "silhouette": 0.1978,
+      "davies_bouldin": 1.5745,
+      "calinski_harabasz": 1516.7
+    }
+  },
+  "selected_algorithm": "KMeans",
+  "selection_reason": "near the best on every metric, highest Calinski-Harabasz, trained on all bookings, most detailed segments, and the only one that can assign a new booking"
+}

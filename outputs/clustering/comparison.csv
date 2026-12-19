@@ -1,0 +1,7 @@
+Algorithm,Configuration,Hyperparameters,Clusters,Silhouette,Davies-Bouldin,Calinski-Harabasz,Noise %,Smallest cluster %,Training time (s)
+KMeans,Baseline,"n_clusters=8, init=k-means++, n_init=10",8,0.1936,1.395,1663.8,,0.58,0.36
+KMeans,Tuned,"n_clusters=5, init=k-means++, n_init=10",5,0.1968,1.5403,1851.7,,9.8,0.17
+Agglomerative,Baseline,"n_clusters=5, linkage=ward",5,0.1552,1.7838,1526.2,,8.05,3.13
+Agglomerative,Tuned,"n_clusters=2, linkage=ward",2,0.1846,1.6582,1671.9,,19.22,2.71
+DBSCAN,Baseline,"eps=0.5, min_samples=5",165,0.032,1.4735,168.3,25.23,0.05,0.18
+DBSCAN,Tuned,"eps=1.25, min_samples=50",3,0.1978,1.5745,1516.7,7.31,7.16,0.55

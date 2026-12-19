@@ -1,0 +1,92 @@
+algorithm,params,time_s,n_clusters,noise_pct,smallest_cluster_pct,silhouette,davies_bouldin,calinski_harabasz,valid
+KMeans,"n_clusters=2, init=k-means++, n_init=10",0.15,2,0.0,45.03,0.1657,2.117,1945.4,True
+KMeans,"n_clusters=2, init=k-means++, n_init=20",0.28,2,0.0,45.07,0.1657,2.117,1945.2,True
+KMeans,"n_clusters=2, init=random, n_init=10",0.13,2,0.0,44.61,0.1668,2.1172,1945.3,True
+KMeans,"n_clusters=2, init=random, n_init=20",0.27,2,0.0,44.61,0.1668,2.1172,1945.3,True
+KMeans,"n_clusters=3, init=k-means++, n_init=10",0.2,3,0.0,22.44,0.1785,1.7856,1898.4,True
+KMeans,"n_clusters=3, init=k-means++, n_init=20",0.33,3,0.0,22.51,0.1782,1.7873,1898.3,True
+KMeans,"n_clusters=3, init=random, n_init=10",0.19,3,0.0,22.54,0.1778,1.7889,1898.3,True
+KMeans,"n_clusters=3, init=random, n_init=20",0.46,3,0.0,22.27,0.1777,1.7912,1898.5,True
+KMeans,"n_clusters=4, init=k-means++, n_init=10",0.22,4,0.0,18.47,0.1856,1.6915,1865.3,True
+KMeans,"n_clusters=4, init=k-means++, n_init=20",0.38,4,0.0,18.47,0.1856,1.6915,1865.3,True
+KMeans,"n_clusters=4, init=random, n_init=10",0.22,4,0.0,18.47,0.1857,1.6915,1865.2,True
+KMeans,"n_clusters=4, init=random, n_init=20",0.38,4,0.0,18.47,0.1857,1.6915,1865.2,True
+KMeans,"n_clusters=5, init=k-means++, n_init=10",0.21,5,0.0,9.8,0.1968,1.5403,1851.7,True
+KMeans,"n_clusters=5, init=k-means++, n_init=20",0.46,5,0.0,9.86,0.1967,1.5405,1851.6,True
+KMeans,"n_clusters=5, init=random, n_init=10",0.26,5,0.0,9.79,0.1968,1.5404,1851.6,True
+KMeans,"n_clusters=5, init=random, n_init=20",0.58,5,0.0,9.79,0.1968,1.5404,1851.6,True
+KMeans,"n_clusters=6, init=k-means++, n_init=10",0.22,6,0.0,7.44,0.1835,1.4424,1817.7,True
+KMeans,"n_clusters=6, init=k-means++, n_init=20",0.44,6,0.0,7.44,0.1835,1.4426,1817.7,True
+KMeans,"n_clusters=6, init=random, n_init=10",0.18,6,0.0,7.44,0.1835,1.4424,1817.7,True
+KMeans,"n_clusters=6, init=random, n_init=20",0.42,6,0.0,7.44,0.1835,1.4426,1817.7,True
+KMeans,"n_clusters=7, init=k-means++, n_init=10",0.32,7,0.0,7.06,0.193,1.4532,1720.0,True
+KMeans,"n_clusters=7, init=k-means++, n_init=20",0.55,7,0.0,7.06,0.1931,1.4522,1720.1,True
+KMeans,"n_clusters=7, init=random, n_init=10",0.18,7,0.0,7.05,0.1932,1.4528,1720.1,True
+KMeans,"n_clusters=7, init=random, n_init=20",0.41,7,0.0,7.05,0.1932,1.4528,1720.1,True
+KMeans,"n_clusters=8, init=k-means++, n_init=10",0.49,8,0.0,0.58,0.1936,1.395,1663.8,False
+KMeans,"n_clusters=8, init=k-means++, n_init=20",0.67,8,0.0,0.58,0.1938,1.3945,1663.9,False
+KMeans,"n_clusters=8, init=random, n_init=10",0.3,8,0.0,0.58,0.1943,1.4015,1664.7,False
+KMeans,"n_clusters=8, init=random, n_init=20",0.47,8,0.0,0.58,0.1943,1.4001,1664.6,False
+KMeans,"n_clusters=9, init=k-means++, n_init=10",0.38,9,0.0,0.58,0.1927,1.4918,1565.7,False
+KMeans,"n_clusters=9, init=k-means++, n_init=20",0.77,9,0.0,0.58,0.1793,1.429,1565.5,False
+KMeans,"n_clusters=9, init=random, n_init=10",0.32,9,0.0,0.58,0.1928,1.4915,1565.6,False
+KMeans,"n_clusters=9, init=random, n_init=20",0.62,9,0.0,0.56,0.1744,1.4408,1565.6,False
+KMeans,"n_clusters=10, init=k-means++, n_init=10",0.51,10,0.0,0.57,0.1737,1.488,1478.9,False
+KMeans,"n_clusters=10, init=k-means++, n_init=20",0.88,10,0.0,0.54,0.1762,1.4612,1488.5,False
+KMeans,"n_clusters=10, init=random, n_init=10",0.32,10,0.0,0.57,0.1814,1.5211,1496.1,False
+KMeans,"n_clusters=10, init=random, n_init=20",0.65,10,0.0,0.57,0.1814,1.5211,1496.1,False
+Agglomerative,"n_clusters=2, linkage=ward",3.41,2,0.0,19.22,0.1846,1.6582,1671.9,True
+Agglomerative,"n_clusters=2, linkage=complete",3.48,2,0.0,0.01,0.8728,0.089,109.1,False
+Agglomerative,"n_clusters=2, linkage=average",3.59,2,0.0,0.01,0.8728,0.089,109.1,False
+Agglomerative,"n_clusters=3, linkage=ward",3.13,3,0.0,19.22,0.1655,2.0262,1607.2,True
+Agglomerative,"n_clusters=3, linkage=complete",3.23,3,0.0,0.01,0.6822,0.4463,263.8,False
+Agglomerative,"n_clusters=3, linkage=average",3.6,3,0.0,0.01,0.7483,0.3313,205.6,False
+Agglomerative,"n_clusters=4, linkage=ward",3.1,4,0.0,18.26,0.1413,1.8421,1558.0,True
+Agglomerative,"n_clusters=4, linkage=complete",3.41,4,0.0,0.01,0.2093,0.9717,458.3,False
+Agglomerative,"n_clusters=4, linkage=average",3.68,4,0.0,0.01,0.6297,0.314,141.5,False
+Agglomerative,"n_clusters=5, linkage=ward",3.57,5,0.0,8.05,0.1552,1.7838,1526.2,True
+Agglomerative,"n_clusters=5, linkage=complete",4.13,5,0.0,0.01,0.2071,1.0805,478.8,False
+Agglomerative,"n_clusters=5, linkage=average",3.84,5,0.0,0.01,0.5194,0.3776,119.8,False
+Agglomerative,"n_clusters=6, linkage=ward",3.09,6,0.0,4.63,0.1587,1.5942,1515.3,False
+Agglomerative,"n_clusters=6, linkage=complete",3.35,6,0.0,0.01,0.2065,1.0238,391.0,False
+Agglomerative,"n_clusters=6, linkage=average",3.59,6,0.0,0.01,0.491,0.5552,168.5,False
+Agglomerative,"n_clusters=7, linkage=ward",2.93,7,0.0,4.63,0.1645,1.6421,1400.0,False
+Agglomerative,"n_clusters=7, linkage=complete",3.34,7,0.0,0.01,0.1891,0.999,390.1,False
+Agglomerative,"n_clusters=7, linkage=average",3.65,7,0.0,0.01,0.4672,0.6104,143.2,False
+Agglomerative,"n_clusters=8, linkage=ward",3.06,8,0.0,1.06,0.1661,1.6234,1319.1,False
+Agglomerative,"n_clusters=8, linkage=complete",3.2,8,0.0,0.01,0.1029,1.4222,506.6,False
+Agglomerative,"n_clusters=8, linkage=average",3.53,8,0.0,0.01,0.4668,0.6869,123.9,False
+Agglomerative,"n_clusters=9, linkage=ward",3.08,9,0.0,1.06,0.1276,1.676,1260.6,False
+Agglomerative,"n_clusters=9, linkage=complete",3.16,9,0.0,0.01,0.1023,1.3001,444.7,False
+Agglomerative,"n_clusters=9, linkage=average",3.46,9,0.0,0.01,0.2786,0.7613,120.0,False
+Agglomerative,"n_clusters=10, linkage=ward",3.03,10,0.0,1.06,0.1322,1.6235,1212.7,False
+Agglomerative,"n_clusters=10, linkage=complete",3.15,10,0.0,0.01,0.0698,1.5367,483.7,False
+Agglomerative,"n_clusters=10, linkage=average",3.46,10,0.0,0.01,0.2785,0.6932,106.9,False
+DBSCAN,"eps=0.5, min_samples=5",0.18,165,25.23,0.05,0.032,1.4735,168.3,False
+DBSCAN,"eps=0.5, min_samples=10",0.17,93,37.99,0.1,0.1211,1.5594,265.3,False
+DBSCAN,"eps=0.5, min_samples=20",0.17,45,57.2,0.47,0.189,1.5293,422.8,False
+DBSCAN,"eps=0.5, min_samples=50",0.17,11,83.77,6.16,0.3086,1.4374,869.2,False
+DBSCAN,"eps=0.75, min_samples=5",0.28,25,8.98,0.02,-0.041,1.4499,307.2,False
+DBSCAN,"eps=0.75, min_samples=10",0.28,13,14.17,0.12,0.1096,1.9085,576.3,False
+DBSCAN,"eps=0.75, min_samples=20",0.26,14,21.38,0.06,0.0352,1.6669,536.7,False
+DBSCAN,"eps=0.75, min_samples=50",0.3,5,44.05,3.52,0.1742,1.9197,1114.5,False
+DBSCAN,"eps=1.0, min_samples=5",0.38,15,3.92,0.02,0.0775,1.8912,494.1,False
+DBSCAN,"eps=1.0, min_samples=10",0.43,10,5.68,0.12,0.1076,2.3135,761.1,False
+DBSCAN,"eps=1.0, min_samples=20",0.4,9,8.79,1.82,0.1165,2.414,839.4,False
+DBSCAN,"eps=1.0, min_samples=50",0.39,9,15.8,1.5,0.1291,2.1528,838.7,False
+DBSCAN,"eps=1.25, min_samples=5",0.61,4,1.88,0.28,0.1793,1.649,1023.4,False
+DBSCAN,"eps=1.25, min_samples=10",0.58,3,2.77,8.05,0.1912,1.7043,1505.1,True
+DBSCAN,"eps=1.25, min_samples=20",0.56,3,3.78,7.9,0.1929,1.6728,1522.2,True
+DBSCAN,"eps=1.25, min_samples=50",0.6,3,7.31,7.16,0.1978,1.5745,1516.7,True
+DBSCAN,"eps=1.5, min_samples=5",0.8,6,0.74,0.05,0.1717,1.3712,627.5,False
+DBSCAN,"eps=1.5, min_samples=10",0.81,4,1.15,0.32,0.1821,1.6773,1026.5,False
+DBSCAN,"eps=1.5, min_samples=20",0.83,3,1.75,8.3,0.189,1.7306,1491.1,True
+DBSCAN,"eps=1.5, min_samples=50",0.76,3,2.56,8.11,0.1906,1.7008,1512.8,True
+DBSCAN,"eps=2.0, min_samples=5",1.17,1,0.23,100.0,,,,False
+DBSCAN,"eps=2.0, min_samples=10",1.22,1,0.37,100.0,,,,False
+DBSCAN,"eps=2.0, min_samples=20",1.13,1,0.61,100.0,,,,False
+DBSCAN,"eps=2.0, min_samples=50",1.26,1,0.92,100.0,,,,False
+DBSCAN,"eps=2.5, min_samples=5",1.57,1,0.13,100.0,,,,False
+DBSCAN,"eps=2.5, min_samples=10",1.6,1,0.16,100.0,,,,False
+DBSCAN,"eps=2.5, min_samples=20",1.53,1,0.24,100.0,,,,False
+DBSCAN,"eps=2.5, min_samples=50",1.65,1,0.36,100.0,,,,False

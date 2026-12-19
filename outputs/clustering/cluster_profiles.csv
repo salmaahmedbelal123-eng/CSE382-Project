@@ -1,0 +1,11 @@
+cluster,algorithm,bookings,share_pct,lead_time,adr,adults,has_children,total_nights,weekend_nights,repeated_guest,company,top_meal,top_channel,top_room,special_requests,parking,top_market_segment,non_refund,cancel_rate
+0,KMeans,9177,17.3,34.76,92.81,0.98,0.04,2.17,0.58,0.13,0.23,BB,TA/TO,A,0.47,0.04,Online TA,0.01,0.2
+1,KMeans,20944,39.49,44.2,98.02,2.02,0.06,2.66,0.74,0.01,0.02,BB,TA/TO,A,0.71,0.03,Online TA,0.01,0.26
+2,KMeans,8084,15.24,220.95,101.0,1.94,0.09,3.21,0.82,0.0,0.01,BB,TA/TO,A,0.73,0.02,Online TA,0.07,0.42
+3,KMeans,9618,18.13,64.41,169.85,2.37,0.24,2.93,0.79,0.0,0.0,BB,TA/TO,D,0.9,0.06,Online TA,0.0,0.35
+4,KMeans,5217,9.84,93.74,108.77,1.95,0.11,7.23,2.16,0.0,0.01,BB,TA/TO,A,0.76,0.02,Online TA,0.0,0.39
+0,Agglomerative,8078,80.78,87.2,116.19,2.08,0.11,3.37,0.95,0.01,0.01,BB,TA/TO,A,0.75,0.04,Online TA,0.02,0.32
+1,Agglomerative,1922,19.22,40.37,90.53,1.01,0.05,2.22,0.61,0.12,0.23,BB,TA/TO,A,0.51,0.04,Online TA,0.02,0.2
+0,DBSCAN,6872,74.14,81.42,109.81,2.0,0.11,3.15,0.88,0.01,0.01,BB,TA/TO,A,0.74,0.04,Online TA,0.01,0.3
+1,DBSCAN,1733,18.7,40.89,91.7,1.0,0.02,2.17,0.56,0.13,0.24,BB,TA/TO,A,0.47,0.04,Online TA,0.02,0.19
+2,DBSCAN,664,7.16,84.5,155.84,3.0,0.01,3.21,0.88,0.0,0.0,BB,TA/TO,D,0.94,0.03,Online TA,0.0,0.37
